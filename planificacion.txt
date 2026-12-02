@@ -1,0 +1,19 @@
+Servidor/Cliente cun modelo Java RMI (práctica 2)
+As accións ofrecidas ao conectarse son a notificación ao resto de clientes da conexión e informar ao cliente conectado do resto de usuarios en liña.
+Ao desconectarse, infórmaselle a desconexión ao resto de clientes.
+
+
+Por outra parte, os clientes intercambian mensaxes mediante un sistema P2P.
+
+O sistema de amizade vai ter que pasar polo servidor.
+Require un rexistro, con seguridade apropiada, e un sistema de almacenamento das solicitudes en caso de que o receptor non se atope en liña.
+Isto último implica tamén notificar da recepción ou aceptación das solicitudes.
+Dado que as outras notificacións se realizarán só para membros do grupo de amizade, ten sentido que estes grupos os almacene o servidor.
+
+Finalmente, hai que desarrollar tamén unha interface gráfica.
+
+Vamos a usar unha estructura de gradle multiproxecto, é dicir, que teremos un arquivo de settings e build común
+e despois arquivos individuais de build en cada directorio. Isto é algo que utilicei no traballo de Aplicacións Web en Portugal
+e que axuda a manter as dependencias localizadas a cada sector do código.
+
+Vamos a facer tres directorios: un para o cliente, outro para o servidor e un último para as clases comúns a ambos.
