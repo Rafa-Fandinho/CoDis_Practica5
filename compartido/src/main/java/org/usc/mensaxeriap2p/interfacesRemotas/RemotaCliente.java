@@ -1,6 +1,8 @@
 package org.usc.mensaxeriap2p.interfacesRemotas;
 
-public interface RemotaCliente {
+import java.rmi.Remote;
+
+public interface RemotaCliente extends Remote {
 
     void notificarConexion();
 

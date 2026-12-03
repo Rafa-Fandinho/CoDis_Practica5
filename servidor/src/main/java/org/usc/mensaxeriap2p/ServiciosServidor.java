@@ -4,12 +4,19 @@ import org.usc.mensaxeriap2p.interfacesRemotas.RemotaServidor;
 import org.usc.mensaxeriap2p.modelo.InfoUsuario;
 import org.usc.mensaxeriap2p.modelo.Usuario;
 
+import java.rmi.RemoteException;
+import java.rmi.server.UnicastRemoteObject;
 import java.util.ArrayList;
 
 //Implementación dos servizos remotos ofrecidos
-public class ServiciosServidor implements RemotaServidor {
+public class ServiciosServidor extends UnicastRemoteObject implements RemotaServidor {
+
+    public ServiciosServidor() throws RemoteException {
+        super();
+    }
+
     @Override
-    public void conectar() {
+    public void conectar(Usuario usuario) {
 
     }
 

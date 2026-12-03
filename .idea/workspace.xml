@@ -5,34 +5,8 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="4c3c7d1f-a73c-4928-a591-1258994f0c69" name="Changes" comment="">
-      <change afterPath="$PROJECT_DIR$/cliente/build.gradle" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/cliente/src/main/java/org/usc/mensaxeriap2p/ClienteMain.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/cliente/src/main/java/org/usc/mensaxeriap2p/ServicioCliente.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/cliente/src/main/java/org/usc/mensaxeriap2p/ServicioPeer.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/cliente/src/main/java/org/usc/mensaxeriap2p/gui/PanelChat.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/cliente/src/main/java/org/usc/mensaxeriap2p/gui/PantallaLogin.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/cliente/src/main/java/org/usc/mensaxeriap2p/gui/PantallaPrincipal.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/cliente/src/main/java/org/usc/mensaxeriap2p/rede/CallbackServidor.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/compartido/build.gradle" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/compartido/src/main/java/org/usc/mensaxeriap2p/interfacesRemotas/RemotaCliente.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/compartido/src/main/java/org/usc/mensaxeriap2p/interfacesRemotas/RemotaPeer.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/compartido/src/main/java/org/usc/mensaxeriap2p/interfacesRemotas/RemotaServidor.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/compartido/src/main/java/org/usc/mensaxeriap2p/modelo/InfoUsuario.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/compartido/src/main/java/org/usc/mensaxeriap2p/modelo/Solicitude.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/compartido/src/main/java/org/usc/mensaxeriap2p/modelo/Usuario.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/servidor/build.gradle" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/servidor/src/main/java/org/usc/mensaxeriap2p/BD/RepositorioUsuarios.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/servidor/src/main/java/org/usc/mensaxeriap2p/BD/XestorBD.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/servidor/src/main/java/org/usc/mensaxeriap2p/RexistroUsuarios.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/servidor/src/main/java/org/usc/mensaxeriap2p/ServiciosServidor.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/servidor/src/main/java/org/usc/mensaxeriap2p/ServidorMain.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/servidor/src/main/java/org/usc/mensaxeriap2p/UsuarioConectado.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/servidor/src/main/java/org/usc/mensaxeriap2p/XestorAmizades.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/servidor/src/main/java/org/usc/mensaxeriap2p/seguridade/XestorContraseñas.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/build.gradle.kts" beforeDir="false" afterPath="$PROJECT_DIR$/build.gradle" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/gradlew" beforeDir="false" afterPath="$PROJECT_DIR$/gradlew" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/settings.gradle.kts" beforeDir="false" afterPath="$PROJECT_DIR$/settings.gradle" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/org/dropproject/samples/Main.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/servidor/src/main/java/org/usc/mensaxeriap2p/ServidorMain.java" beforeDir="false" afterPath="$PROJECT_DIR$/servidor/src/main/java/org/usc/mensaxeriap2p/ServidorMain.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -90,7 +64,7 @@
       <updated>1795901772912</updated>
       <workItem from="1795901774687" duration="346000" />
       <workItem from="1795902233742" duration="1815000" />
-      <workItem from="1796214206824" duration="29000" />
+      <workItem from="1796214206824" duration="2568000" />
     </task>
     <servers />
   </component>

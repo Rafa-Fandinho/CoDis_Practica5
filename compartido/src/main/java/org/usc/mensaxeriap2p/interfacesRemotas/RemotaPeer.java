@@ -1,6 +1,8 @@
 package org.usc.mensaxeriap2p.interfacesRemotas;
 
-public interface RemotaPeer {
+import java.rmi.Remote;
+
+public interface RemotaPeer extends Remote {
 
     void recibirMensaxe();
 

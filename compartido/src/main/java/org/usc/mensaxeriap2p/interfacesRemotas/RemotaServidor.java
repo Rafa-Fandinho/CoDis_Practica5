@@ -3,12 +3,13 @@ package org.usc.mensaxeriap2p.interfacesRemotas;
 import org.usc.mensaxeriap2p.modelo.InfoUsuario;
 import org.usc.mensaxeriap2p.modelo.Usuario;
 
+import java.rmi.Remote;
 import java.util.ArrayList;
 
-public interface RemotaServidor {
+public interface RemotaServidor extends Remote {
 
     //Realiza a conexión dun cliente ao sistema
-    void conectar();
+    void conectar(Usuario usuario);
 
     //Realiza a desconexión dun cliente do sistema
     void desconectar();
