@@ -5,8 +5,14 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="4c3c7d1f-a73c-4928-a591-1258994f0c69" name="Changes" comment="">
+      <change afterPath="$PROJECT_DIR$/cliente/src/main/java/org/usc/mensaxeriap2p/gui/TemaWhatTell.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.gradle/9.2.0/checksums/checksums.lock" beforeDir="false" afterPath="$PROJECT_DIR$/.gradle/9.2.0/checksums/checksums.lock" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.gradle/9.2.0/fileHashes/fileHashes.bin" beforeDir="false" afterPath="$PROJECT_DIR$/.gradle/9.2.0/fileHashes/fileHashes.bin" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.gradle/9.2.0/fileHashes/fileHashes.lock" beforeDir="false" afterPath="$PROJECT_DIR$/.gradle/9.2.0/fileHashes/fileHashes.lock" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/servidor/src/main/java/org/usc/mensaxeriap2p/ServidorMain.java" beforeDir="false" afterPath="$PROJECT_DIR$/servidor/src/main/java/org/usc/mensaxeriap2p/ServidorMain.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/cliente/src/main/java/org/usc/mensaxeriap2p/gui/PanelChat.java" beforeDir="false" afterPath="$PROJECT_DIR$/cliente/src/main/java/org/usc/mensaxeriap2p/gui/PanelChat.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/cliente/src/main/java/org/usc/mensaxeriap2p/gui/PantallaLogin.java" beforeDir="false" afterPath="$PROJECT_DIR$/cliente/src/main/java/org/usc/mensaxeriap2p/gui/PantallaLogin.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/cliente/src/main/java/org/usc/mensaxeriap2p/gui/PantallaPrincipal.java" beforeDir="false" afterPath="$PROJECT_DIR$/cliente/src/main/java/org/usc/mensaxeriap2p/gui/PantallaPrincipal.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -18,10 +24,76 @@
       <ProjectState />
     </projectState>
   </component>
+  <component name="FileTemplateManagerImpl">
+    <option name="RECENT_TEMPLATES">
+      <list>
+        <option value="Class" />
+      </list>
+    </option>
+  </component>
   <component name="Git.Settings">
     <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
   </component>
   <component name="GradleScriptDefinitionsStorage" workingDir="$PROJECT_DIR$" gradleHome="$USER_HOME$/.gradle/wrapper/dists/gradle-9.2.0-bin/11i5gvueggl8a5cioxuftxrik/gradle-9.2.0" javaHome="$USER_HOME$/.jdks/openjdk-25.0.2" gradleVersion="9.2.0" />
+  <component name="NextEditCompletionFeaturesState">
+    <decayedCancelled>
+      <entry key="MS100" value="1.0" />
+      <entry key="MS500" value="1.0000000032251362" />
+      <entry key="S2" value="1.0078927472491186" />
+      <entry key="S5" value="1.1833132473841612" />
+      <entry key="S10" value="1.5806120266664387" />
+      <entry key="S30" value="2.3109633911221" />
+      <entry key="S60" value="2.6171517714004544" />
+      <entry key="M2" value="2.7978365170447193" />
+      <entry key="M5" value="2.916392272176344" />
+      <entry key="M10" value="2.9577374496789863" />
+      <entry key="M15" value="2.9722599203688533" />
+      <entry key="M30" value="3.009242056626446" />
+      <entry key="H1" value="3.14598905556348" />
+      <entry key="H2" value="3.3877222266149976" />
+      <entry key="H4" value="3.6237445798211447" />
+      <entry key="D1" value="3.924488164784512" />
+      <entry key="W1" value="3.9888491801974872" />
+    </decayedCancelled>
+    <decayedSelected>
+      <entry key="MS100" value="1.0179634012398261E-60" />
+      <entry key="MS500" value="1.0035671403256464E-12" />
+      <entry key="S2" value="0.001000890594636661" />
+      <entry key="S5" value="0.06311820553455591" />
+      <entry key="S10" value="0.251233368672547" />
+      <entry key="S30" value="0.6309947907347176" />
+      <entry key="S60" value="0.7943518053952655" />
+      <entry key="M2" value="0.8912641624910613" />
+      <entry key="M5" value="0.9558305506593979" />
+      <entry key="M10" value="1.0535104115161045" />
+      <entry key="M15" value="1.3287452711422736" />
+      <entry key="M30" value="2.5439435424975447" />
+      <entry key="H1" value="4.291721305540144" />
+      <entry key="H2" value="5.80106278963801" />
+      <entry key="H4" value="6.79738294163774" />
+      <entry key="D1" value="7.783523802335417" />
+      <entry key="W1" value="7.968657523446508" />
+    </decayedSelected>
+    <decayedShown>
+      <entry key="MS100" value="3.428820497407218E-4" />
+      <entry key="MS500" value="0.2027817894113823" />
+      <entry key="S2" value="0.676842312524491" />
+      <entry key="S5" value="1.0621258087201757" />
+      <entry key="S10" value="1.6911350957465487" />
+      <entry key="S30" value="2.864550771683907" />
+      <entry key="S60" value="3.366283776676269" />
+      <entry key="M2" value="3.664555317234872" />
+      <entry key="M5" value="3.8618927863555212" />
+      <entry key="M10" value="4.0058992472979105" />
+      <entry key="M15" value="4.2971947122744885" />
+      <entry key="M30" value="5.55076155589351" />
+      <entry key="H1" value="7.436126862694797" />
+      <entry key="H2" value="9.187832452755964" />
+      <entry key="H4" value="10.420597999348532" />
+      <entry key="D1" value="11.707914905948272" />
+      <entry key="W1" value="11.957492601131898" />
+    </decayedShown>
+  </component>
   <component name="ProjectColorInfo">{
   &quot;associatedIndex&quot;: 4
 }</component>
@@ -30,28 +102,30 @@
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
   </component>
-  <component name="PropertiesComponent">{
-  &quot;keyToString&quot;: {
-    &quot;ModuleVcsDetector.initialDetectionPerformed&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.typescript.service.memoryLimit.init&quot;: &quot;true&quot;,
-    &quot;git-widget-placeholder&quot;: &quot;main&quot;,
-    &quot;kotlin-language-version-configured&quot;: &quot;true&quot;,
-    &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
-    &quot;node.js.detected.package.tslint&quot;: &quot;true&quot;,
-    &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
-    &quot;node.js.selected.package.tslint&quot;: &quot;(autodetect)&quot;,
-    &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,
-    &quot;onboarding.tips.debug.path&quot;: &quot;/home/rafa/Documentos/Faculdade/CoDis/Practica5/CoDis_Practica5/src/main/java/org/dropproject/samples/Main.java&quot;,
-    &quot;vue.rearranger.settings.migration&quot;: &quot;true&quot;
+  <component name="PropertiesComponent"><![CDATA[{
+  "keyToString": {
+    "ModuleVcsDetector.initialDetectionPerformed": "true",
+    "RunOnceActivity.ShowReadmeOnStart": "true",
+    "RunOnceActivity.git.unshallow": "true",
+    "RunOnceActivity.typescript.service.memoryLimit.init": "true",
+    "git-widget-placeholder": "main",
+    "kotlin-language-version-configured": "true",
+    "last_opened_file_path": "/home/claudia/Escritorio/5º/CoDis/Practica5Codis/CoDis_Practica5",
+    "node.js.detected.package.eslint": "true",
+    "node.js.detected.package.jshint": "true",
+    "node.js.detected.package.tslint": "true",
+    "node.js.selected.package.eslint": "(autodetect)",
+    "node.js.selected.package.jshint": "",
+    "node.js.selected.package.tslint": "(autodetect)",
+    "nodejs_package_manager_path": "npm",
+    "onboarding.tips.debug.path": "/home/rafa/Documentos/Faculdade/CoDis/Practica5/CoDis_Practica5/src/main/java/org/dropproject/samples/Main.java",
+    "vue.rearranger.settings.migration": "true"
   }
-}</component>
+}]]></component>
   <component name="SharedIndexes">
     <attachedChunks>
       <set>
-        <option value="bundled-jdk-30f59d01ecdd-2fc7cc6b9a17-intellij.indexing.shared.core-IU-253.31033.145" />
-        <option value="bundled-js-predefined-d6986cc7102b-9b0f141eb926-JavaScript-IU-253.31033.145" />
+        <option value="bundled-jdk-30f59d01ecdd-20b81b3600b3-intellij.indexing.shared.core-IU-263.8311.190" />
       </set>
     </attachedChunks>
   </component>
