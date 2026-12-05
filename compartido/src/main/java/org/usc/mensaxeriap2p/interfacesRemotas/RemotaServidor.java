@@ -1,6 +1,7 @@
 package org.usc.mensaxeriap2p.interfacesRemotas;
 
 import org.usc.mensaxeriap2p.modelo.InfoUsuario;
+import org.usc.mensaxeriap2p.modelo.Solicitude;
 
 import java.rmi.Remote;
 import java.rmi.RemoteException;
@@ -21,10 +22,16 @@ public interface RemotaServidor extends Remote {
     List<String> atoparUsuarios(String fragmentoUsername) throws RemoteException;
 
     //Rexistrar a un novo usuario
-    void rexistrar(String username, String contrasenha) throws RemoteException;
+    boolean rexistrar(String username, String contrasenha) throws RemoteException;
+
+    //Cambiar el nombre de un usuario
+    boolean cambiarNombreUsuario(String nombreActual, String password, String nuevoNombre) throws RemoteException;
 
     //Cambiar a contraseña dun usuario xa rexistrado
     void cambiarContrasenha(String username, String contrasenhaActual, String contrasenhaNova) throws RemoteException;
+
+    //Obtener la lista de solicitudes pendientes
+    List<Solicitude> obtenerSolicitudesPendientes(String nombreUsuario, String password) throws RemoteException;
 
     //Realizar unha solicitude de amizade a outro usuario
     void solicitarAmizade(String username, String contrasenha, String usernameDestinatario) throws RemoteException;

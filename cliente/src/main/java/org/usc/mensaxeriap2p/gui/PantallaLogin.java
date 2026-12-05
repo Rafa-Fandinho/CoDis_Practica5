@@ -13,13 +13,14 @@ public class PantallaLogin extends JFrame {
     private final JPasswordField txtPassword;
     private final JButton btnConectar;
     private final JLabel lblEstado;
+    private final JButton btnIrRegistro;
 
-    public PantallaLogin(BiConsumer<String, String> onConectar) {
+    public PantallaLogin(BiConsumer<String, String> onConectar, Runnable onAbrirRegistro) {
         super("WhatTell // ACCESO");
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         setSize(440, 500);
         setLocationRelativeTo(null);
-        setMinimumSize(new Dimension(380, 440));
+        setMinimumSize(new Dimension(380, 480));
 
         JPanel root = new JPanel(new GridBagLayout()); //para centrar la tarjeta al margen de cambios de tamanho
         root.setBackground(BG_VOID);
@@ -55,6 +56,27 @@ public class PantallaLogin extends JFrame {
         lblEstado.setForeground(NEON_GLOW);
         lblEstado.setAlignmentX(Component.CENTER_ALIGNMENT);
 
+        // Bloque inferior: "¿Aún no tienes una cuenta? Regístrate"
+        JPanel filaRegistro = new JPanel(new FlowLayout(FlowLayout.CENTER, 6, 0));
+        filaRegistro.setBackground(BG_BURGUNDY);
+        filaRegistro.setAlignmentX(Component.CENTER_ALIGNMENT);
+
+        JLabel lblSinCuenta = new JLabel("¿Aún no tienes una cuenta?");
+        lblSinCuenta.setFont(FONT_SMALL);
+        lblSinCuenta.setForeground(TEXT_MUTED);
+
+        btnIrRegistro = new JButton("Regístrate");
+        btnIrRegistro.setFont(new Font("SansSerif", Font.BOLD, 12));
+        btnIrRegistro.setForeground(NEON_GLOW);
+        btnIrRegistro.setBackground(BG_BURGUNDY);
+        btnIrRegistro.setBorder(BorderFactory.createEmptyBorder(2, 4, 2, 4));
+        btnIrRegistro.setContentAreaFilled(false);
+        btnIrRegistro.setFocusPainted(false);
+        btnIrRegistro.setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
+
+        filaRegistro.add(lblSinCuenta);
+        filaRegistro.add(btnIrRegistro);
+
         card.add(lblTitulo);
         card.add(Box.createVerticalStrut(26)); //separador
         card.add(lblUser);
@@ -68,6 +90,8 @@ public class PantallaLogin extends JFrame {
         card.add(btnConectar);
         card.add(Box.createVerticalStrut(12));
         card.add(lblEstado);
+        card.add(Box.createVerticalStrut(8));
+        card.add(filaRegistro);
 
         root.add(card);
         setContentPane(root);
@@ -87,6 +111,11 @@ public class PantallaLogin extends JFrame {
 
         btnConectar.addActionListener(e -> triggerLogin.run());
         txtPassword.addActionListener(e -> triggerLogin.run());
+        btnIrRegistro.addActionListener(e -> {
+            if (onAbrirRegistro != null) {
+                onAbrirRegistro.run();
+            }
+        });
     }
 
     public void setEstado(String msg) {

@@ -38,6 +38,7 @@ public class PantallaPrincipal extends JFrame {
     private final JPanel panelBienvenidaDerecha;
     private final PanelPerfil panelPerfil;
     private final PanelSolicitudes panelSolicitudes;
+    private final PanelCambiarClave panelCambiarClave;
 
     private final JTextField txtBuscarAmigo;
     private final JPanel panelResultadoBusqueda;
@@ -49,7 +50,7 @@ public class PantallaPrincipal extends JFrame {
     private Consumer<String> onSolicitarAmistad;
     private BiConsumer<String, String> onResponderSolicitud;
     private Consumer<String> onCambiarNombreUsuario;
-    private Runnable onCambiarClaveAcceso;
+    private BiConsumer<String,String> onCambiarClave;
 
     public PantallaPrincipal(String usuarioActual) {
         super("WhatTell // " + usuarioActual);
@@ -157,11 +158,7 @@ public class PantallaPrincipal extends JFrame {
                     this.usuarioActual = nuevoNombre;
                     setTitle("WhatTell // " + nuevoNombre);
                 },
-                () -> {
-                    if (onCambiarClaveAcceso != null) {
-                        onCambiarClaveAcceso.run();
-                    }
-                },
+                () -> cardDerechaLayout.show(contenedorDerecha, "CAMBIAR_CLAVE"),
                 () -> cardDerechaLayout.show(contenedorDerecha, "BIENVENIDA")
         );
 
@@ -174,6 +171,17 @@ public class PantallaPrincipal extends JFrame {
                 () -> cardDerechaLayout.show(contenedorDerecha, "BIENVENIDA")
         );
 
+        panelCambiarClave = new PanelCambiarClave(
+                (anterior, nueva) -> {
+                    if (onCambiarClave != null) {
+                        onCambiarClave.accept(anterior,nueva);
+                    }
+                },
+                () -> cardDerechaLayout.show(contenedorDerecha, "PERFIL")
+        );
+
+
+        contenedorDerecha.add(panelCambiarClave, "CAMBIAR_CLAVE");
         contenedorDerecha.add(panelBienvenidaDerecha, "BIENVENIDA");
         contenedorDerecha.add(panelPerfil, "PERFIL");
         contenedorDerecha.add(panelSolicitudes, "SOLICITUDES");
@@ -213,7 +221,7 @@ public class PantallaPrincipal extends JFrame {
     public void setOnSolicitarAmistad(Consumer<String> cb) { this.onSolicitarAmistad = cb; }
     public void setOnResponderSolicitud(BiConsumer<String, String> cb) { this.onResponderSolicitud = cb; }
     public void setOnCambiarNombreUsuario(Consumer<String> cb) { this.onCambiarNombreUsuario = cb; }
-    public void setOnCambiarClaveAcceso(Runnable cb) { this.onCambiarClaveAcceso = cb; }
+    public void setOnCambiarClaveAcceso(BiConsumer<String,String> cb) { this.onCambiarClave = cb; }
 
     public void establecerAmigosEnLinea(Collection<String> amigosOnline) {
         SwingUtilities.invokeLater(() -> {
@@ -633,6 +641,111 @@ public class PantallaPrincipal extends JFrame {
                 setBorder(new EmptyBorder(6, 12, 6, 12));
             }
             return this;
+        }
+    }
+
+    private static class PanelCambiarClave extends JPanel {
+        private final JPasswordField txtAnterior;
+        private final JPasswordField txtNueva;
+        private final JPasswordField txtRepiteNueva;
+        private final JLabel lblEstado;
+
+        PanelCambiarClave(BiConsumer<String,String> onCambiar, Runnable onVolver) {
+            super(new GridBagLayout());
+            setBackground(BG_VOID);
+
+            JPanel card = new JPanel();
+            card.setLayout(new BoxLayout(card, BoxLayout.Y_AXIS));
+            card.setBackground(BG_BURGUNDY);
+            card.setBorder(BorderFactory.createCompoundBorder(
+                    new LineBorder(NEON_RED, 2, true),
+                    new EmptyBorder(24, 28, 24, 28)
+            ));
+            card.setPreferredSize(new Dimension(430, 410));
+
+            JLabel lblTitulo = new JLabel("CAMBIAR CLAVE DE ACCESO");
+            lblTitulo.setFont(FONT_SUBTITLE);
+            lblTitulo.setForeground(TEXT_PRIMARY);
+            lblTitulo.setAlignmentX(Component.LEFT_ALIGNMENT);
+
+            JLabel lblAnt = crearEtiquetaCampo("CLAVE DE ACCESO ANTERIOR");
+            lblAnt.setAlignmentX(Component.LEFT_ALIGNMENT);
+            txtAnterior = crearInputPassword("Clave actual...");
+            txtAnterior.setAlignmentX(Component.LEFT_ALIGNMENT);
+            txtAnterior.setMaximumSize(new Dimension(Integer.MAX_VALUE, 36));
+
+            JLabel lblNva = crearEtiquetaCampo("CLAVE DE ACCESO NUEVA");
+            lblNva.setAlignmentX(Component.LEFT_ALIGNMENT);
+            txtNueva = crearInputPassword("Nueva clave...");
+            txtNueva.setAlignmentX(Component.LEFT_ALIGNMENT);
+            txtNueva.setMaximumSize(new Dimension(Integer.MAX_VALUE, 36));
+
+            JLabel lblRep = crearEtiquetaCampo("REPITE CLAVE DE ACCESO NUEVA");
+            lblRep.setAlignmentX(Component.LEFT_ALIGNMENT);
+            txtRepiteNueva = crearInputPassword("Repite la nueva clave...");
+            txtRepiteNueva.setAlignmentX(Component.LEFT_ALIGNMENT);
+            txtRepiteNueva.setMaximumSize(new Dimension(Integer.MAX_VALUE, 36));
+
+            lblEstado = new JLabel(" ");
+            lblEstado.setFont(FONT_SMALL);
+            lblEstado.setForeground(NEON_GLOW);
+            lblEstado.setAlignmentX(Component.LEFT_ALIGNMENT);
+
+            JButton btnCambiar = crearBotonNeon("Cambiar");
+            btnCambiar.setAlignmentX(Component.LEFT_ALIGNMENT);
+            btnCambiar.setMaximumSize(new Dimension(Integer.MAX_VALUE, 38));
+
+            JButton btnVolver = crearBotonSecundario("← Volver a perfil");
+            btnVolver.setAlignmentX(Component.LEFT_ALIGNMENT);
+            btnVolver.setMaximumSize(new Dimension(Integer.MAX_VALUE, 34));
+
+            btnCambiar.addActionListener(e -> {
+                String ant = new String(txtAnterior.getPassword());
+                String nva = new String(txtNueva.getPassword());
+                String rep = new String(txtRepiteNueva.getPassword());
+
+                if (ant.isEmpty() || nva.isEmpty() || rep.isEmpty()) {
+                    lblEstado.setText("Completa los tres campos.");
+                    return;
+                }
+                if (!nva.equals(rep)) {
+                    lblEstado.setText("La nueva clave y su repetición no coinciden.");
+                    return;
+                }
+                lblEstado.setText(" ");
+                if (onCambiar != null) {
+                    onCambiar.accept(ant, nva);
+                }
+            });
+
+            btnVolver.addActionListener(e -> {
+                lblEstado.setText(" ");
+                if (onVolver != null) {
+                    onVolver.run();
+                }
+            });
+
+            card.add(lblTitulo);
+            card.add(Box.createVerticalStrut(16));
+            card.add(lblAnt);
+            card.add(Box.createVerticalStrut(4));
+            card.add(txtAnterior);
+            card.add(Box.createVerticalStrut(12));
+            card.add(lblNva);
+            card.add(Box.createVerticalStrut(4));
+            card.add(txtNueva);
+            card.add(Box.createVerticalStrut(12));
+            card.add(lblRep);
+            card.add(Box.createVerticalStrut(4));
+            card.add(txtRepiteNueva);
+            card.add(Box.createVerticalStrut(10));
+            card.add(lblEstado);
+            card.add(Box.createVerticalStrut(10));
+            card.add(btnCambiar);
+            card.add(Box.createVerticalStrut(10));
+            card.add(btnVolver);
+
+            add(card);
         }
     }
 }

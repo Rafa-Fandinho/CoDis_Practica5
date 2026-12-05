@@ -12,10 +12,8 @@ import java.rmi.NotBoundException;
 import java.util.ArrayList;
 import java.util.List;
 
-//Encargado da inicialización do cliente
+//Punto de entrada del cliente
 public class ClienteMain {
-
-    static List<InfoUsuario> infoUsuarios = new ArrayList<>();
 
     public static void main(String args[]) throws IOException {
         int RMIPort;
@@ -33,24 +31,13 @@ public class ClienteMain {
             RMIPort = Integer.parseInt(portNum);
             String registryURL = "rmi://" + hostName+ ":" + portNum + "/Mensaxeria";
             // find the remote object and cast it to an interface object
-            RemotaServidor h = (RemotaServidor) Naming.lookup(registryURL);
+            RemotaServidor servidor = (RemotaServidor) Naming.lookup(registryURL);
             System.out.println("Lookup completado.");
-            //ESTA LÓXICA DEBERÍA MOVERSE Á INTERFAZ GRÁFICA CANDO SE FAGA
-            System.out.println("Introduce o teu nome de usuario:");
-            String username = br.readLine();
-            if (username == null || username.trim().isEmpty()) {
-                System.out.println(" [x] O nome de usuario non pode estar baleiro.");
-                return;
-            }
-            System.out.println("Introduce a túa contraseña:");
-            String contrasenha = br.readLine();
-            if (username == null || username.trim().isEmpty()) {
-                System.out.println(" [x] A contraseña non pode estar baleira.");
-                return;
-            }
-            CallbackServidor callbackServidor = new CallbackServidor();
-            ServicioPeer servicioPeer = new ServicioPeer();
-            infoUsuarios = h.login(username, contrasenha, callbackServidor, servicioPeer);
+
+            //le pasamos al servicioCliente el objeto remoto del servidor en el registro RMI
+            ServicioCliente servicioCliente = new ServicioCliente(servidor);
+            //publica para l servidor servicioCliente
+            servicioCliente.mostrarLogin();
 
         } catch (IOException e) {
             System.out.println("Excepción ao conectar o cliente: " + e);
@@ -59,17 +46,5 @@ public class ClienteMain {
         }
     }
 
-    public static List<InfoUsuario> getInfoUsuarios() {
-        return infoUsuarios;
-    }
-
-    public static void setInfoUsuarios(List<InfoUsuario> infoUsuarios) {
-        ClienteMain.infoUsuarios = infoUsuarios;
-    }
-
-    public void enviarMensaxe(String mensaxe){
-        //Creo que para isto necesito as implementacións das interfaces como variables globais
-        //pero nese caso, necesito crear un constructor ca excepción remota e é raro
-    }
 
 }
