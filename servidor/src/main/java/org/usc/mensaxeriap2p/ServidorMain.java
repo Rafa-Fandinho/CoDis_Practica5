@@ -19,14 +19,15 @@ public class ServidorMain {
         BufferedReader br = new BufferedReader(is);
         String portNum, registryURL;
         try{
-            System.out.println("Introduce a dirección IP ou hostname a ser empregada:");
+            System.out.println("Introduce a dirección IP ou hostname para a publicación do servizo RMI:");
             String hostName = br.readLine();
             if (hostName == null || hostName.trim().isEmpty()) {
                 System.out.println(" [x] O host non pode estar baleiro.");
+                return;
             }
             System.out.println("Introduce o porto para o rexistro RMI:");
             portNum = (br.readLine()).trim();
-            ServiciosServidor exportedObj = new ServiciosServidor();
+            ServicioServidor exportedObj = new ServicioServidor();
             int RMIPortNum = Integer.parseInt(portNum);
             startRegistry(RMIPortNum);
             registryURL = "rmi://" + hostName + ":" + portNum + "/Mensaxeria";
