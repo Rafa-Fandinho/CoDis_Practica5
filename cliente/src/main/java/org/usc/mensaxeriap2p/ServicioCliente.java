@@ -1,6 +1,8 @@
 package org.usc.mensaxeriap2p;
 
 import org.usc.mensaxeriap2p.gui.PantallaLogin;
+import org.usc.mensaxeriap2p.interfacesRemotas.RemotaCliente;
+import org.usc.mensaxeriap2p.interfacesRemotas.RemotaPeer;
 import org.usc.mensaxeriap2p.interfacesRemotas.RemotaServidor;
 import org.usc.mensaxeriap2p.modelo.InfoUsuario;
 import org.usc.mensaxeriap2p.modelo.Solicitude;
@@ -151,7 +153,7 @@ public class ServicioCliente {
                 for (Solicitude s : pendientes) {
                     // Ajusta los getters de tu clase Solicitude (ej. getRemitente(), getEstado())
                     uiList.add(new PantallaPrincipal.SolicitudAmistadUI(
-                            s.getRemitente(),
+                            s.getUsernameSolicitante(),
                             "Solicitud pendiente"
                     ));
                 }
@@ -175,7 +177,7 @@ public class ServicioCliente {
     private void solicitarAmistad(String usuarioDestino) {
         try {
             // Adapta al nombre de método de tu RemotaServidor
-            servidor.solicitarAmizade(usuarioActual, usuarioDestino);
+            servidor.solicitarAmizade(usuarioActual, passwordActual, usuarioDestino);
             vistaPrincipal.marcarSolicitudEnRevision(usuarioDestino);
         } catch (Exception e) {
             e.printStackTrace();
@@ -185,7 +187,7 @@ public class ServicioCliente {
     private void responderSolicitud(String remitente, String decision) {
         try {
             // Adapta al nombre de método de tu RemotaServidor ("ACEPTAR" / "RECHAZAR")
-            servidor.responderSolicitudAmistad(usuarioActual, remitente, decision);
+            servidor.tramitarSolicitude(usuarioActual, passwordActual, remitente, decision);
         } catch (Exception e) {
             e.printStackTrace();
         }
@@ -194,7 +196,7 @@ public class ServicioCliente {
     private void cambiarNombreUsuario(String nuevoNombre) {
         try {
             // Adapta al nombre de método de tu RemotaServidor
-            servidor.cambiarNombreUsuario(usuarioActual, nuevoNombre);
+            servidor.cambiarNombreUsuario(usuarioActual, passwordActual, nuevoNombre);
             this.usuarioActual = nuevoNombre;
         } catch (Exception e) {
             e.printStackTrace();
