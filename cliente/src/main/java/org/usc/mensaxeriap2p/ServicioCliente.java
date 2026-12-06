@@ -194,7 +194,7 @@ public class ServicioCliente {
 
         new Thread(() -> {
             try {
-                List<String> resultados = servidor.atoparUsuarios(fragmento.trim());
+                List<String> resultados = servidor.atoparUsuarios(usuarioActual,fragmento.trim());
                 List<String> filtrados = new ArrayList<>();
                 if (resultados != null) {
                     for (String u : resultados) {

@@ -109,7 +109,7 @@ public class XestorBD {
         }
     }
 
-    public List<String> buscarUsuarioNomeParcial(String fragmentoUsername){
+    public List<String> buscarUsuarioNomeParcial(String username, String fragmentoUsername){
         String sql = """
                 SELECT username
                 FROM usuarios
@@ -122,11 +122,13 @@ public class XestorBD {
         try (Connection c = conectar();
              PreparedStatement ps = c.prepareStatement(sql)) {
 
-            ps.setString(1, "%" + fragmentoUsername + "%");
+            ps.setString(1, fragmentoUsername + "%");
 
             try (ResultSet rs = ps.executeQuery()) {
                 while (rs.next()) {
-                    resultado.add(rs.getString("username"));
+                    if(!sonAmigos(username,rs.getString("username"))){
+                        resultado.add(rs.getString("username"));
+                    }
                 }
             }
 
