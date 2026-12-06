@@ -7,6 +7,7 @@ import java.rmi.Remote;
 import java.rmi.RemoteException;
 import java.util.List;
 
+//Callbacks del servicor hacia el cliente
 public interface RemotaCliente extends Remote {
 
     void notificarConexion(InfoUsuario info) throws RemoteException;

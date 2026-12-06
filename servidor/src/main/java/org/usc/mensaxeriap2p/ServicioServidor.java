@@ -8,7 +8,6 @@ import org.usc.mensaxeriap2p.interfacesRemotas.RemotaPeer;
 import org.usc.mensaxeriap2p.interfacesRemotas.RemotaServidor;
 import org.usc.mensaxeriap2p.modelo.InfoUsuario;
 import org.usc.mensaxeriap2p.modelo.Solicitude;
-import org.usc.mensaxeriap2p.seguridade.XestorContrasenas;
 
 import java.rmi.RemoteException;
 import java.rmi.server.UnicastRemoteObject;
@@ -89,6 +88,11 @@ public class ServicioServidor extends UnicastRemoteObject implements RemotaServi
     }
 
     @Override
+    public boolean cambiarNombreUsuario(String nombreActual, String password, String nuevoNombre) throws RemoteException {
+        return false;
+    }
+
+    @Override
     public void cambiarContrasenha(String username, String contrasenhaActual, String contrasenhaNova) throws RemoteException {
         if(!senhas.verificarContrasenha(username, contrasenhaActual)){
             throw new ContrasenhaErroneaException();
@@ -107,6 +111,11 @@ public class ServicioServidor extends UnicastRemoteObject implements RemotaServi
             throw new ContrasenhaErroneaException();
         }
         //Facer unha función de cambiar username
+    }
+
+    @Override
+    public List<Solicitude> obtenerSolicitudesPendientes(String nombreUsuario, String password) throws RemoteException {
+        return List.of();
     }
 
     @Override
