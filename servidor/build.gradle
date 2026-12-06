@@ -20,3 +20,12 @@ dependencies {
 tasks.test {
     useJUnitPlatform()
 }
+
+tasks.register('runServer', JavaExec) {
+    group = 'application'
+    description = 'Executes the main class of the servidor module.'
+
+    classpath = sourceSets.main.runtimeClasspath
+    mainClass = 'org.usc.mensaxeriap2p.ServidorMain'
+    standardInput = System.in
+}

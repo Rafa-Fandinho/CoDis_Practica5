@@ -18,3 +18,15 @@ dependencies {
 tasks.test {
     useJUnitPlatform()
 }
+
+tasks.register('runServer') {
+    group = 'application'
+    description = 'Runs the server application.'
+    dependsOn ':servidor:runServer'
+}
+
+tasks.register('runClient') {
+    group = 'application'
+    description = 'Runs the client application.'
+    dependsOn ':cliente:runClient'
+}

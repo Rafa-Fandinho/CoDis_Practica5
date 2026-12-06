@@ -19,3 +19,17 @@ dependencies {
 tasks.test {
     useJUnitPlatform()
 }
+
+dependencies {
+    implementation project(':compartido')
+    // Add any client or GUI dependencies here
+}
+
+tasks.register('runClient', JavaExec) {
+    group = 'application'
+    description = 'Executes the main class of the cliente module.'
+
+    classpath = sourceSets.main.runtimeClasspath
+    mainClass = 'org.usc.mensaxeriap2p.ClienteMain'
+    standardInput = System.in
+}
