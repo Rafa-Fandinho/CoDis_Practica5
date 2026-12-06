@@ -17,7 +17,7 @@ Para apagar o contenedor de docker, executar
 docker compose down    para manter a persistencia ou
 docker compose down -v para borrar tamén os datos almacenados
 
-
+Introducir por exemplo localhost 1099
 
 
 
