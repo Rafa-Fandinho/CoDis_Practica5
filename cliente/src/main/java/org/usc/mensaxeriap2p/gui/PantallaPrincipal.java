@@ -618,7 +618,7 @@ public class PantallaPrincipal extends JFrame {
             JPanel acciones = new JPanel(new FlowLayout(FlowLayout.RIGHT, 8, 0));
             acciones.setBackground(BG_CARD);
 
-            JButton btnAceptar = new JButton("i");
+            JButton btnAceptar = new JButton("✓");
             btnAceptar.setFont(FONT_BOLD);
             btnAceptar.setForeground(BG_VOID);
             btnAceptar.setBackground(SUCCESS_NEON);
@@ -626,7 +626,7 @@ public class PantallaPrincipal extends JFrame {
             btnAceptar.setPreferredSize(new Dimension(46, 40));
             btnAceptar.setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
 
-            JButton btnCancelar = new JButton("i");
+            JButton btnCancelar = new JButton("x");
             btnCancelar.setFont(FONT_BOLD);
             btnCancelar.setForeground(TEXT_PRIMARY);
             btnCancelar.setBackground(NEON_CRIMSON);
