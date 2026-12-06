@@ -4,7 +4,19 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="4c3c7d1f-a73c-4928-a591-1258994f0c69" name="Changes" comment="" />
+    <list default="true" id="4c3c7d1f-a73c-4928-a591-1258994f0c69" name="Changes" comment="">
+      <change afterPath="$PROJECT_DIR$/compartido/src/main/java/org/usc/mensaxeriap2p/excepcions/BDException.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/compartido/src/main/java/org/usc/mensaxeriap2p/interfacesRemotas/RemotaServidor.java" beforeDir="false" afterPath="$PROJECT_DIR$/compartido/src/main/java/org/usc/mensaxeriap2p/interfacesRemotas/RemotaServidor.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/compartido/src/main/java/org/usc/mensaxeriap2p/modelo/Solicitude.java" beforeDir="false" afterPath="$PROJECT_DIR$/compartido/src/main/java/org/usc/mensaxeriap2p/modelo/Solicitude.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/servidor/build.gradle" beforeDir="false" afterPath="$PROJECT_DIR$/servidor/build.gradle" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/servidor/src/main/java/org/usc/mensaxeriap2p/BD/RepositorioUsuarios.java" beforeDir="false" afterPath="$PROJECT_DIR$/servidor/src/main/java/org/usc/mensaxeriap2p/BD/ConexionBD.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/servidor/src/main/java/org/usc/mensaxeriap2p/BD/XestorBD.java" beforeDir="false" afterPath="$PROJECT_DIR$/servidor/src/main/java/org/usc/mensaxeriap2p/BD/XestorBD.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/servidor/src/main/java/org/usc/mensaxeriap2p/RexistroUsuarios.java" beforeDir="false" afterPath="$PROJECT_DIR$/servidor/src/main/java/org/usc/mensaxeriap2p/RexistroUsuarios.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/servidor/src/main/java/org/usc/mensaxeriap2p/ServicioServidor.java" beforeDir="false" afterPath="$PROJECT_DIR$/servidor/src/main/java/org/usc/mensaxeriap2p/ServicioServidor.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/servidor/src/main/java/org/usc/mensaxeriap2p/XestorAmizades.java" beforeDir="false" afterPath="$PROJECT_DIR$/servidor/src/main/java/org/usc/mensaxeriap2p/XestorAmizades.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/servidor/src/main/java/org/usc/mensaxeriap2p/seguridade/XestorContrasenas.java" beforeDir="false" afterPath="$PROJECT_DIR$/servidor/src/main/java/org/usc/mensaxeriap2p/seguridade/XestorContrasenas.java" afterDir="false" />
+    </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />

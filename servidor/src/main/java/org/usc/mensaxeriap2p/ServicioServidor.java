@@ -1,5 +1,6 @@
 package org.usc.mensaxeriap2p;
 
+import org.usc.mensaxeriap2p.BD.XestorBD;
 import org.usc.mensaxeriap2p.excepcions.CambioContrasenhaException;
 import org.usc.mensaxeriap2p.excepcions.ContrasenhaErroneaException;
 import org.usc.mensaxeriap2p.excepcions.UsernameEnUsoException;
@@ -17,8 +18,9 @@ import java.util.List;
 //Implementación dos servizos remotos ofrecidos
 public class ServicioServidor extends UnicastRemoteObject implements RemotaServidor {
 
-    XestorContrasenas senhas = new XestorContrasenas();
-    XestorAmizades amizades = new XestorAmizades();
+    XestorBD bd = new XestorBD();
+    XestorContrasenas senhas = new XestorContrasenas(bd);
+    XestorAmizades amizades = new XestorAmizades(bd);
     RexistroUsuarios rexistro = new RexistroUsuarios(amizades);
 
     public ServicioServidor() throws RemoteException {
@@ -55,6 +57,9 @@ public class ServicioServidor extends UnicastRemoteObject implements RemotaServi
             throw new ContrasenhaErroneaException();
         }
         SesionUsuario sesionBorrada = rexistro.desconectarUsuario(username);
+        if(sesionBorrada == null){
+            return false;
+        }
         for(String s : amizades.obterAmigos(username)){
             if(rexistro.estaConectado(s)) {
                 RemotaCliente r = rexistro.obterSesion(s).getCallback();
@@ -75,22 +80,26 @@ public class ServicioServidor extends UnicastRemoteObject implements RemotaServi
 
     @Override
     public List<String> atoparUsuarios(String fragmentoUsername) throws RemoteException {
-        //Chamar á BD para realizar á búsqueda
-        return null;
+        return bd.buscarUsuarioNomeParcial(fragmentoUsername);
     }
 
     @Override
     public boolean rexistrar(String username, String contrasenha) throws RemoteException {
-        if(senhas.existeUsuario(username)){
+        if(!senhas.existeUsuario(username)){
             throw new UsernameEnUsoException();
         }
-        //Chamar á BD para realizar o rexistro
-        //Facer o rexistro non exime de facer o login posteriormente
+        return bd.rexistrarUsuario(username, contrasenha);
     }
 
     @Override
     public boolean cambiarNombreUsuario(String nombreActual, String password, String nuevoNombre) throws RemoteException {
-        return false;
+        if(!senhas.existeUsuario(nuevoNombre)){
+            throw new UsernameEnUsoException();
+        }
+        if(!senhas.verificarContrasenha(nombreActual, password)){
+            throw new ContrasenhaErroneaException();
+        }
+        return bd.actualizarUsername(nombreActual, nuevoNombre);
     }
 
     @Override
@@ -104,19 +113,11 @@ public class ServicioServidor extends UnicastRemoteObject implements RemotaServi
     }
 
     @Override
-    public void cambiarUsername(String usernameAntigo, String usernameNovo, String contrasenha) throws RemoteException{
-        if(senhas.existeUsuario(usernameNovo)){
-            throw new UsernameEnUsoException();
-        }
-        if(!senhas.verificarContrasenha(usernameAntigo, contrasenha)){
+    public List<Solicitude> obtenerSolicitudesPendientes(String nombreUsuario, String password) throws RemoteException {
+        if(!senhas.verificarContrasenha(nombreUsuario, password)){
             throw new ContrasenhaErroneaException();
         }
-        //Facer unha función de cambiar username
-    }
-
-    @Override
-    public List<Solicitude> obtenerSolicitudesPendientes(String nombreUsuario, String password) throws RemoteException {
-        return List.of();
+        return bd.solicitudesPendientesUsuario(nombreUsuario);
     }
 
     @Override
@@ -136,10 +137,13 @@ public class ServicioServidor extends UnicastRemoteObject implements RemotaServi
             throw new ContrasenhaErroneaException();
         }
         Solicitude solicitude = amizades.tramitarSolicitude(username, idSolicitude,resposta);
-        if(rexistro.estaConectado(username)){   //Este é o username correcto??
-            rexistro.obterSesion(username).getCallback().notificarSolicitudeAmizade(solicitude);
+        String solicitante = solicitude.getUsernameSolicitante();
+
+        if (rexistro.estaConectado(solicitante)) {
+            rexistro.obterSesion(solicitante).getCallback().notificarRespostaSolicitude(solicitude);
             if(resposta){
-                //Actualizar a lista de amigos en liña de ambos
+                rexistro.obterSesion(solicitante).getCallback().actualizarAmigosConectados(rexistro.obterInfo(solicitante));
+                rexistro.obterSesion(username).getCallback().actualizarAmigosConectados(rexistro.obterInfo(username));
             }
         }
     }

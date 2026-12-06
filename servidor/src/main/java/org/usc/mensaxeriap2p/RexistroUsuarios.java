@@ -19,7 +19,7 @@ public class RexistroUsuarios {
     }
 
     public void anhadirUsuario(String username, SesionUsuario usuario) {
-        conectados.put(username,usuario);   //Pode ser un problema se o mesmo usuario realiza login varias veces, pero paréceme improbable
+        conectados.putIfAbsent(username, usuario);
     }
 
     public SesionUsuario desconectarUsuario(String username){
@@ -38,7 +38,7 @@ public class RexistroUsuarios {
         return conectados.containsKey(username);
     }
 
-    public List<InfoUsuario> obterInfo(String username){   //Adaptar ao implementar as amizades!!
+    public List<InfoUsuario> obterInfo(String username){
         List<InfoUsuario> lista = new ArrayList<>();
 
         for(String s : conectados.keySet()){

@@ -20,6 +20,13 @@ public class Solicitude implements Serializable {
         this.momentoCreacion = System.currentTimeMillis();
     }
 
+    public Solicitude(String id, String usernameSolicitante, String usernameDestinatario, long momentoCreacion) {
+        this.id = id;
+        this.usernameSolicitante = usernameSolicitante;
+        this.usernameDestinatario = usernameDestinatario;
+        this.momentoCreacion = momentoCreacion;
+    }
+
     public String getId() {
         return id;
     }
