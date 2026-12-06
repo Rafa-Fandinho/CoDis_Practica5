@@ -32,6 +32,8 @@ public class PantallaPrincipal extends JFrame {
 
     private final DefaultListModel<String> modeloAmigosOnline = new DefaultListModel<>();
     private final JList<String> listaAmigosOnline;
+    private final Set<String> chatsNoLeidos = new HashSet<>();
+    private String chatAbierto = null;
 
     private final Map<String, PanelChat> panelesChatPorUsuario = new LinkedHashMap<>();
     private final Set<String> solicitudesEnviadas = new HashSet<>();
@@ -197,6 +199,7 @@ public class PantallaPrincipal extends JFrame {
 
         // ---------------- EVENTOS ----------------
         itemPerfil.addActionListener(e -> {
+            chatAbierto = null;
             listaAmigosOnline.clearSelection();
             panelPerfil.setNombreActual(this.usuarioActual);
             cardDerechaLayout.show(contenedorDerecha, "PERFIL");
@@ -204,6 +207,7 @@ public class PantallaPrincipal extends JFrame {
 
         itemSolicitudes.addActionListener(e -> {
                     listaAmigosOnline.clearSelection();
+                    chatAbierto = null;
                     cardDerechaLayout.show(contenedorDerecha, "SOLICITUDES");
                 }
         );
@@ -270,6 +274,9 @@ public class PantallaPrincipal extends JFrame {
 
     public void abrirChatCon(String amigo) {
         SwingUtilities.invokeLater(() -> {
+            chatAbierto = amigo;
+            chatsNoLeidos.remove(amigo);
+            listaAmigosOnline.repaint();
             PanelChat chat = asegurarPanelChat(amigo);
             cardDerechaLayout.show(contenedorDerecha, "CHAT_" + amigo);
             chat.enfocarInput();
@@ -280,6 +287,10 @@ public class PantallaPrincipal extends JFrame {
         SwingUtilities.invokeLater(() -> {
             PanelChat chat = asegurarPanelChat(remitente);
             chat.agregarMensaje(remitente, contenido, false);
+            if(!remitente.equals(chatAbierto)){
+                chatsNoLeidos.add(remitente);
+                listaAmigosOnline.repaint();
+            }
         });
     }
 
@@ -658,7 +669,7 @@ public class PantallaPrincipal extends JFrame {
         }
     }
 
-    private static class RendererAmigoOnline extends JPanel implements ListCellRenderer<String> {
+    private class RendererAmigoOnline extends JPanel implements ListCellRenderer<String> {
         private final JLabel lblAvatar = new JLabel();
         private final JLabel lblNombre = new JLabel();
         private final JLabel lblEstado = new JLabel("● En línea");
@@ -688,7 +699,10 @@ public class PantallaPrincipal extends JFrame {
                                                       int index,
                                                       boolean isSelected,
                                                       boolean cellHasFocus) {
-            lblNombre.setText(value);
+            boolean noLeidos = chatsNoLeidos.contains(value);
+
+            lblNombre.setText(noLeidos ? value + "  ●" : value);
+            lblNombre.setFont(noLeidos ? FONT_BOLD : FONT_BODY);
             lblAvatar.setIcon(new IconoAvatar(isSelected ? NEON_GLOW : NEON_RED, 34));
 
             if (isSelected) {

@@ -11,6 +11,7 @@ import static org.usc.mensaxeriap2p.gui.TemaWhatTell.*;
 public class PanelChat extends JPanel {
     private final String nombreAmigo;
     private final JLabel lblEstado;
+    private final JLabel lblNoLeidos;
     private final JPanel contenedorMensajes;
     private final JScrollPane scrollMensajes;
     private final JTextField txtMensaje;
@@ -38,11 +39,21 @@ public class PanelChat extends JPanel {
         lblNombre.setFont(FONT_SUBTITLE);
         lblNombre.setForeground(TEXT_PRIMARY);
 
+        lblNoLeidos = new JLabel("●");
+        lblNoLeidos.setFont(FONT_TITLE);
+        lblNoLeidos.setForeground(NEON_GLOW);
+        lblNoLeidos.setVisible(false);
+
         lblEstado = new JLabel(estadoInicial);
         lblEstado.setFont(FONT_SMALL);
         lblEstado.setForeground("En línea".equalsIgnoreCase(estadoInicial) ? SUCCESS_NEON : TEXT_MUTED);
 
-        infoUsuario.add(lblNombre);
+        JPanel filaNombre = new JPanel(new FlowLayout(FlowLayout.LEFT, 4, 0));
+        filaNombre.setBackground(BG_BURGUNDY);
+        filaNombre.add(lblNombre);
+        filaNombre.add(lblNoLeidos);
+
+        infoUsuario.add(filaNombre);
         infoUsuario.add(Box.createVerticalStrut(2));
         infoUsuario.add(lblEstado);
 
@@ -138,5 +149,9 @@ public class PanelChat extends JPanel {
 
     public void enfocarInput() {
         txtMensaje.requestFocusInWindow();
+    }
+
+    public void setMensajesNoLeidos(boolean noLeidos) {
+        lblNoLeidos.setVisible(noLeidos);
     }
 }
