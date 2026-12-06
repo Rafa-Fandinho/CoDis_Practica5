@@ -12,6 +12,7 @@ import java.util.*;
 import java.util.List;
 import java.util.function.BiConsumer;
 import java.util.function.Consumer;
+import java.util.function.Function;
 
 import static org.usc.mensaxeriap2p.gui.TemaWhatTell.*;
 
@@ -52,6 +53,7 @@ public class PantallaPrincipal extends JFrame {
     private Consumer<String> onCambiarNombreUsuario;
     private BiConsumer<String,String> onCambiarClave;
     private Runnable onCerrarSesion;
+    private Function<String, List<String>> onBuscarUsuarios;
 
     public PantallaPrincipal(String usuarioActual) {
         super("WhatTell // " + usuarioActual);
@@ -237,6 +239,7 @@ public class PantallaPrincipal extends JFrame {
     public void setOnCambiarNombreUsuario(Consumer<String> cb) { this.onCambiarNombreUsuario = cb; }
     public void setOnCambiarClaveAcceso(BiConsumer<String,String> cb) { this.onCambiarClave = cb; }
     public void setOnCerrarSesion(Runnable cb) {this.onCerrarSesion = cb;}
+    public void setOnBuscarUsuarios(Function<String, List<String>> cb) {this.onBuscarUsuarios = cb;}
 
     public void establecerAmigosEnLinea(Collection<String> amigosOnline) {
         SwingUtilities.invokeLater(() -> {
@@ -309,6 +312,102 @@ public class PantallaPrincipal extends JFrame {
         }
     }
 
+    public void mostrarCandidatosBusqueda(List<String> candidatos) {
+        SwingUtilities.invokeLater(() -> {
+            String filtroActual = txtBuscarAmigo.getText().trim();
+            if (filtroActual.isEmpty() || filtroActual.equals("Busca a tu nuevo amigo!")) {
+                panelResultadoBusqueda.setVisible(false);
+                panelResultadoBusqueda.removeAll();
+                revalidate();
+                repaint();
+                return;
+            }
+
+            panelResultadoBusqueda.removeAll();
+            if (candidatos == null || candidatos.isEmpty()) {
+                panelResultadoBusqueda.setVisible(false);
+                revalidate();
+                repaint();
+                return;
+            }
+
+            JPanel listaCandidatos = new JPanel();
+            listaCandidatos.setLayout(new BoxLayout(listaCandidatos, BoxLayout.Y_AXIS));
+            listaCandidatos.setBackground(BG_PANEL);
+
+            for (String candidato : candidatos) {
+                if (candidato == null || candidato.isBlank() || candidato.equalsIgnoreCase(usuarioActual)) {
+                    continue;
+                }
+
+                JPanel tarjeta = new JPanel(new BorderLayout(8, 0));
+                tarjeta.setBackground(BG_CARD);
+                tarjeta.setBorder(BorderFactory.createCompoundBorder(
+                        new LineBorder(NEON_RED, 1, true),
+                        new EmptyBorder(8, 10, 8, 10)
+                ));
+                tarjeta.setMaximumSize(new Dimension(Integer.MAX_VALUE, 54));
+
+                JPanel info = new JPanel(new GridLayout(2, 1));
+                info.setBackground(BG_CARD);
+                JLabel lblNombre = new JLabel(candidato);
+                lblNombre.setFont(FONT_BOLD);
+                lblNombre.setForeground(TEXT_PRIMARY);
+                JLabel lblSub = new JLabel("CANDIDATO");
+                lblSub.setFont(FONT_SMALL);
+                lblSub.setForeground(TEXT_MUTED);
+                info.add(lblNombre);
+                info.add(lblSub);
+
+                boolean yaEnviada = solicitudesEnviadas.contains(candidato);
+                JButton btnSolicitar = new JButton(yaEnviada ? "En revision" : "Solicitar amistad");
+                btnSolicitar.setFont(FONT_SMALL);
+                btnSolicitar.setFocusPainted(false);
+                btnSolicitar.setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
+
+                if (yaEnviada) {
+                    btnSolicitar.setEnabled(false);
+                    btnSolicitar.setBackground(new Color(0x3B, 0x16, 0x20));
+                    btnSolicitar.setForeground(TEXT_MUTED);
+                    btnSolicitar.setBorder(new LineBorder(TEXT_MUTED, 1, true));
+                } else {
+                    btnSolicitar.setEnabled(true);
+                    btnSolicitar.setBackground(NEON_CRIMSON);
+                    btnSolicitar.setForeground(TEXT_PRIMARY);
+                    btnSolicitar.setBorder(new LineBorder(NEON_RED, 1, true));
+                    btnSolicitar.addActionListener(e -> {
+                        solicitudesEnviadas.add(candidato);
+                        btnSolicitar.setText("En revision");
+                        btnSolicitar.setEnabled(false);
+                        btnSolicitar.setBackground(new Color(0x3B, 0x16, 0x20));
+                        btnSolicitar.setForeground(TEXT_MUTED);
+                        btnSolicitar.setBorder(new LineBorder(TEXT_MUTED, 1, true));
+                        if (onSolicitarAmistad != null) {
+                            onSolicitarAmistad.accept(candidato);
+                        }
+                    });
+                }
+
+                tarjeta.add(new JLabel(new IconoAvatar(NEON_RED, 30)), BorderLayout.WEST);
+                tarjeta.add(info, BorderLayout.CENTER);
+                tarjeta.add(btnSolicitar, BorderLayout.EAST);
+
+                listaCandidatos.add(tarjeta);
+                listaCandidatos.add(Box.createVerticalStrut(4));
+            }
+
+            if (listaCandidatos.getComponentCount() == 0) {
+                panelResultadoBusqueda.setVisible(false);
+            } else {
+                panelResultadoBusqueda.setBorder(new EmptyBorder(4, 12, 8, 12));
+                panelResultadoBusqueda.add(listaCandidatos, BorderLayout.CENTER);
+                panelResultadoBusqueda.setVisible(true);
+            }
+            revalidate();
+            repaint();
+        });
+    }
+
     private void actualizarBusqueda() {
         String texto = txtBuscarAmigo.getText().trim();
         if (texto.isEmpty() || texto.equals("Busca a tu nuevo amigo!")) {
@@ -319,65 +418,12 @@ public class PantallaPrincipal extends JFrame {
             return;
         }
 
-        panelResultadoBusqueda.removeAll();
-        JPanel tarjeta = new JPanel(new BorderLayout(8, 0));
-        tarjeta.setBackground(BG_CARD);
-        tarjeta.setBorder(BorderFactory.createCompoundBorder(
-                new LineBorder(NEON_RED, 1, true),
-                new EmptyBorder(8, 10, 8, 10)
-        ));
-
-        JPanel info = new JPanel(new GridLayout(2, 1));
-        info.setBackground(BG_CARD);
-        JLabel lblNombre = new JLabel(texto);
-        lblNombre.setFont(FONT_BOLD);
-        lblNombre.setForeground(TEXT_PRIMARY);
-        JLabel lblSub = new JLabel("CANDIDATO");
-        lblSub.setFont(FONT_SMALL);
-        lblSub.setForeground(TEXT_MUTED);
-        info.add(lblNombre);
-        info.add(lblSub);
-
-        boolean yaEnviada = solicitudesEnviadas.contains(texto);
-        JButton btnSolicitar = new JButton(yaEnviada ? "En revision" : "Solicitar amistad");
-        btnSolicitar.setFont(FONT_SMALL);
-        btnSolicitar.setFocusPainted(false);
-        btnSolicitar.setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
-
-        if (yaEnviada) {
-            btnSolicitar.setEnabled(false);
-            btnSolicitar.setBackground(new Color(0x3B, 0x16, 0x20));
-            btnSolicitar.setForeground(TEXT_MUTED);
-            btnSolicitar.setBorder(new LineBorder(TEXT_MUTED, 1, true));
-        } else {
-            btnSolicitar.setEnabled(true);
-            btnSolicitar.setBackground(NEON_CRIMSON);
-            btnSolicitar.setForeground(TEXT_PRIMARY);
-            btnSolicitar.setBorder(new LineBorder(NEON_RED, 1, true));
-            btnSolicitar.addActionListener(e -> {
-                if (!texto.equalsIgnoreCase(usuarioActual)) {
-                    solicitudesEnviadas.add(texto);
-                    btnSolicitar.setText("En revision");
-                    btnSolicitar.setEnabled(false);
-                    btnSolicitar.setBackground(new Color(0x3B, 0x16, 0x20));
-                    btnSolicitar.setForeground(TEXT_MUTED);
-                    btnSolicitar.setBorder(new LineBorder(TEXT_MUTED, 1, true));
-                    if (onSolicitarAmistad != null) {
-                        onSolicitarAmistad.accept(texto);
-                    }
-                }
-            });
+        if (onBuscarUsuarios != null) {
+            List<String> encontrados = onBuscarUsuarios.apply(texto);
+            if (encontrados != null) {
+                mostrarCandidatosBusqueda(encontrados);
+            }
         }
-
-        tarjeta.add(new JLabel(new IconoAvatar(NEON_RED, 30)), BorderLayout.WEST);
-        tarjeta.add(info, BorderLayout.CENTER);
-        tarjeta.add(btnSolicitar, BorderLayout.EAST);
-
-        panelResultadoBusqueda.setBorder(new EmptyBorder(4, 12, 8, 12));
-        panelResultadoBusqueda.add(tarjeta, BorderLayout.CENTER);
-        panelResultadoBusqueda.setVisible(true);
-        revalidate();
-        repaint();
     }
 
     private JPanel crearPanelBienvenida() {

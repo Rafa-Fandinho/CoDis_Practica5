@@ -141,6 +141,7 @@ public class ServicioCliente {
         vistaPrincipal = new PantallaPrincipal(usuarioActual);
 
         vistaPrincipal.setOnEnviarMensajeP2P(this::enviarMensajeP2P);
+        vistaPrincipal.setOnBuscarUsuarios(this::buscarUsuarios);
         vistaPrincipal.setOnSolicitarAmistad(this::solicitarAmistad);
         vistaPrincipal.setOnResponderSolicitud(this::responderSolicitud);
         vistaPrincipal.setOnCambiarNombreUsuario(this::cambiarNombreUsuario);
@@ -210,6 +211,37 @@ public class ServicioCliente {
                 );
             }
         }
+    }
+
+    private List<String> buscarUsuarios(String fragmento) {
+        if (fragmento == null || fragmento.isBlank() || servidor == null) {
+            return List.of();
+        }
+
+        new Thread(() -> {
+            try {
+                List<String> resultados = servidor.atoparUsuarios(fragmento.trim());
+                List<String> filtrados = new ArrayList<>();
+                if (resultados != null) {
+                    for (String u : resultados) {
+                        if (u != null && !u.isBlank() && !u.equalsIgnoreCase(usuarioActual)) {
+                            filtrados.add(u);
+                        }
+                    }
+                }
+                if (vistaPrincipal != null) {
+                    vistaPrincipal.mostrarCandidatosBusqueda(filtrados);
+                }
+            } catch (Exception e) {
+                e.printStackTrace();
+                if (vistaPrincipal != null) {
+                    vistaPrincipal.mostrarCandidatosBusqueda(List.of());
+                }
+            }
+        }, "rmi-buscar-usuarios").start();
+
+        // Devolvemos la lista actual vacía de inmediato; la actualización llega asíncrona
+        return List.of();
     }
 
     private void solicitarAmistad(String usuarioDestino) {

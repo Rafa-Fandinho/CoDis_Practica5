@@ -2,7 +2,7 @@ package org.usc.mensaxeriap2p;
 
 import org.usc.mensaxeriap2p.interfacesRemotas.RemotaServidor;
 import org.usc.mensaxeriap2p.modelo.InfoUsuario;
-import org.usc.mensaxeriap2p.rede.CallbackServidor;
+import org.usc.mensaxeriap2p.CallbackServidor;
 
 import java.io.BufferedReader;
 import java.io.IOException;
