@@ -20,9 +20,11 @@ public class PantallaPrincipal extends JFrame {
 
     public static class SolicitudAmistadUI {
         public final String remitente;
+        public final String id;
 
-        public SolicitudAmistadUI(String remitente) {
+        public SolicitudAmistadUI(String remitente, String id) {
             this.remitente = remitente;
+            this.id = id;
         }
     }
 
@@ -613,7 +615,7 @@ public class PantallaPrincipal extends JFrame {
             JPanel acciones = new JPanel(new FlowLayout(FlowLayout.RIGHT, 8, 0));
             acciones.setBackground(BG_CARD);
 
-            JButton btnAceptar = new JButton("✓");
+            JButton btnAceptar = new JButton("i");
             btnAceptar.setFont(FONT_BOLD);
             btnAceptar.setForeground(BG_VOID);
             btnAceptar.setBackground(SUCCESS_NEON);
@@ -621,7 +623,7 @@ public class PantallaPrincipal extends JFrame {
             btnAceptar.setPreferredSize(new Dimension(38, 34));
             btnAceptar.setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
 
-            JButton btnCancelar = new JButton("✕");
+            JButton btnCancelar = new JButton("i");
             btnCancelar.setFont(FONT_BOLD);
             btnCancelar.setForeground(TEXT_PRIMARY);
             btnCancelar.setBackground(NEON_CRIMSON);
@@ -630,14 +632,14 @@ public class PantallaPrincipal extends JFrame {
             btnCancelar.setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
 
             btnAceptar.addActionListener(e -> {
-                if (onDecision != null) onDecision.accept(sol.remitente, "ACEPTAR");
+                if (onDecision != null) onDecision.accept(sol.id, "ACEPTAR");
                 listaTarjetas.remove(card);
                 listaTarjetas.revalidate();
                 listaTarjetas.repaint();
             });
 
             btnCancelar.addActionListener(e -> {
-                if (onDecision != null) onDecision.accept(sol.remitente, "RECHAZAR");
+                if (onDecision != null) onDecision.accept(sol.id, "RECHAZAR");
                 listaTarjetas.remove(card);
                 listaTarjetas.revalidate();
                 listaTarjetas.repaint();

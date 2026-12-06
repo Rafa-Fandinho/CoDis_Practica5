@@ -64,7 +64,7 @@ public class ServicioServidor extends UnicastRemoteObject implements RemotaServi
             if(rexistro.estaConectado(s)) {
                 RemotaCliente r = rexistro.obterSesion(s).getCallback();
                 r.notificarDesconexion(username);
-                r.actualizarAmigosConectados(rexistro.obterInfo(username));
+                r.actualizarAmigosConectados(rexistro.obterInfo(s));
             }
         }
         return true;
@@ -85,15 +85,15 @@ public class ServicioServidor extends UnicastRemoteObject implements RemotaServi
 
     @Override
     public boolean rexistrar(String username, String contrasenha) throws RemoteException {
-        if(!senhas.existeUsuario(username)){
+        if(senhas.existeUsuario(username)){
             throw new UsernameEnUsoException();
         }
-        return bd.rexistrarUsuario(username, contrasenha);
+        return senhas.rexistrar(username, contrasenha);
     }
 
     @Override
     public boolean cambiarNombreUsuario(String nombreActual, String password, String nuevoNombre) throws RemoteException {
-        if(!senhas.existeUsuario(nuevoNombre)){
+        if(senhas.existeUsuario(nuevoNombre)){
             throw new UsernameEnUsoException();
         }
         if(!senhas.verificarContrasenha(nombreActual, password)){
@@ -143,8 +143,11 @@ public class ServicioServidor extends UnicastRemoteObject implements RemotaServi
             rexistro.obterSesion(solicitante).getCallback().notificarRespostaSolicitude(solicitude);
             if(resposta){
                 rexistro.obterSesion(solicitante).getCallback().actualizarAmigosConectados(rexistro.obterInfo(solicitante));
-                rexistro.obterSesion(username).getCallback().actualizarAmigosConectados(rexistro.obterInfo(username));
             }
+        }
+        if (resposta && rexistro.estaConectado(username)) {
+            rexistro.obterSesion(username).getCallback()
+                    .actualizarAmigosConectados(rexistro.obterInfo(username));
         }
     }
 }

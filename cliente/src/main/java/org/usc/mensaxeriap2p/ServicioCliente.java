@@ -169,7 +169,7 @@ public class ServicioCliente {
                     String remitente=s.getUsernameSolicitante();
                     if(remitente!=null) {
                         solicitudesPorRemitente.put(remitente, s);
-                        uiList.add(new PantallaPrincipal.SolicitudAmistadUI(s.getUsernameSolicitante()));
+                        uiList.add(new PantallaPrincipal.SolicitudAmistadUI(s.getId(),s.getUsernameSolicitante()));
                     }
                 }
                 vistaPrincipal.establecerSolicitudesRecibidas(uiList);
@@ -392,7 +392,7 @@ public class ServicioCliente {
         if (vistaPrincipal == null) return;
         List<PantallaPrincipal.SolicitudAmistadUI> listaUI = new ArrayList<>();
         for (Solicitude s : solicitudesPorRemitente.values()) {
-            listaUI.add(new PantallaPrincipal.SolicitudAmistadUI(s.getUsernameSolicitante()));
+            listaUI.add(new PantallaPrincipal.SolicitudAmistadUI(s.getId(),s.getUsernameSolicitante()));
         }
         vistaPrincipal.establecerSolicitudesRecibidas(listaUI);
     }
