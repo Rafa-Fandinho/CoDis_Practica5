@@ -20,7 +20,7 @@ public class XestorAmizades {
         return bd.obterAmigos(username);
     }
 
-    public Set<Solicitude> obterSolicitudesPendentes(String username){
+    public List<Solicitude> obterSolicitudesPendentes(String username){
         return bd.solicitudesPendientesUsuario(username);
     }
 
