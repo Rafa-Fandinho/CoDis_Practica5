@@ -23,6 +23,9 @@ public interface RemotaServidor extends Remote {
     //Rexistrar a un novo usuario
     void rexistrar(String username, String contrasenha) throws RemoteException;
 
+    //Cambiar o username dun usuario xa rexistrado
+    void cambiarUsername(String usernameAntigo, String UsernameNovo, String contrasenha) throws RemoteException;
+
     //Cambiar a contraseña dun usuario xa rexistrado
     void cambiarContrasenha(String username, String contrasenhaActual, String contrasenhaNova) throws RemoteException;
 
