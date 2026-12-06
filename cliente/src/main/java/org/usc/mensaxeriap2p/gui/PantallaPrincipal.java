@@ -369,11 +369,7 @@ public class PantallaPrincipal extends JFrame {
                 JLabel lblNombre = new JLabel(candidato);
                 lblNombre.setFont(FONT_BOLD);
                 lblNombre.setForeground(TEXT_PRIMARY);
-                JLabel lblSub = new JLabel("CANDIDATO");
-                lblSub.setFont(FONT_SMALL);
-                lblSub.setForeground(TEXT_MUTED);
                 info.add(lblNombre);
-                info.add(lblSub);
 
                 boolean yaEnviada = solicitudesEnviadas.contains(candidato);
                 JButton btnSolicitar = new JButton(yaEnviada ? "En revision" : "Solicitar amistad");

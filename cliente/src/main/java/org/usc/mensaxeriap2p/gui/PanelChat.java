@@ -63,7 +63,7 @@ public class PanelChat extends JPanel {
         contenedorMensajes = new JPanel();
         contenedorMensajes.setLayout(new BoxLayout(contenedorMensajes, BoxLayout.Y_AXIS));
         contenedorMensajes.setBackground(BG_VOID);
-        contenedorMensajes.setBorder(new EmptyBorder(14, 16, 14, 16));
+        contenedorMensajes.setBorder(new EmptyBorder(8, 10, 8, 10));
 
         scrollMensajes = new JScrollPane(contenedorMensajes);
         scrollMensajes.setBorder(null);
@@ -113,16 +113,15 @@ public class PanelChat extends JPanel {
     }
 
     public void agregarMensaje(String autor, String texto, boolean propio) {
-        JPanel fila = new JPanel(new FlowLayout(propio ? FlowLayout.RIGHT : FlowLayout.LEFT, 0, 4));
+        JPanel fila = new JPanel(new FlowLayout(propio ? FlowLayout.RIGHT : FlowLayout.LEFT, 0, 0));
         fila.setBackground(BG_VOID);
-        fila.setMaximumSize(new Dimension(Integer.MAX_VALUE, 120));
 
-        JPanel burbuja = new JPanel();
+        JPanel burbuja = new JPanel(new BorderLayout(0,2));
         burbuja.setLayout(new BoxLayout(burbuja, BoxLayout.Y_AXIS));
         burbuja.setBackground(propio ? new Color(0x4A, 0x0B, 0x1D) : BG_CARD);
         burbuja.setBorder(BorderFactory.createCompoundBorder(
                 new LineBorder(propio ? NEON_RED : NEON_CRIMSON, 1, true),
-                new EmptyBorder(4, 12, 4, 12)
+                new EmptyBorder(6, 10, 6, 10)
         ));
 
         JLabel lblAutor = new JLabel(autor);
@@ -135,8 +134,20 @@ public class PanelChat extends JPanel {
 
 
         burbuja.add(lblTexto);
-
         fila.add(burbuja);
+
+        Dimension d = fila.getPreferredSize();
+        fila.setMaximumSize(new Dimension(Integer.MAX_VALUE, d.height));
+
+        //Anhadimos un pequenho separador fijo entre los mensajes
+        if (contenedorMensajes.getComponentCount() > 0) {
+            JPanel separador = new JPanel();
+            separador.setOpaque(false);
+            separador.setAlignmentX(Component.LEFT_ALIGNMENT);
+            separador.setPreferredSize(new Dimension(0, 10));
+            separador.setMaximumSize(new Dimension(Integer.MAX_VALUE, 12));
+            contenedorMensajes.add(separador);
+        }
         contenedorMensajes.add(fila);
         contenedorMensajes.revalidate();
         contenedorMensajes.repaint();
