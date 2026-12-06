@@ -18,15 +18,3 @@ docker compose down    para manter a persistencia ou
 docker compose down -v para borrar tamén os datos almacenados
 
 Introducir por exemplo localhost 1099
-
-
-
-docker exec -it mensaxeria-mysql mysql -u mensaxeria -p mensaxeria
-
-mysql -u root -p < database/schema.sql
-
-SHOW TABLES;
-
-SELECT * FROM usuarios;
-SELECT * FROM amizades;
-SELECT * FROM solicitudes;
