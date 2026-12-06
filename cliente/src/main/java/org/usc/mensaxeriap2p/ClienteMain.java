@@ -36,7 +36,7 @@ public class ClienteMain {
 
             //le pasamos al servicioCliente el objeto remoto del servidor en el registro RMI
             ServicioCliente servicioCliente = new ServicioCliente(servidor);
-            //publica para l servidor servicioCliente
+            //publica para l servidor servicioCliente?
             servicioCliente.mostrarLogin();
 
         } catch (IOException e) {

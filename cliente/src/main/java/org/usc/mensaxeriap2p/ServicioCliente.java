@@ -3,6 +3,7 @@ package org.usc.mensaxeriap2p;
 import org.usc.mensaxeriap2p.gui.PantallaLogin;
 import org.usc.mensaxeriap2p.interfacesRemotas.RemotaServidor;
 import org.usc.mensaxeriap2p.modelo.InfoUsuario;
+import org.usc.mensaxeriap2p.modelo.Solicitude;
 import org.usc.mensaxeriap2p.gui.PantallaPrincipal;
 import org.usc.mensaxeriap2p.gui.PantallaRegistro;
 
@@ -13,10 +14,15 @@ import java.util.List;
 //Interactua con el servidor y se coordina con la GUI
 public class ServicioCliente {
     private final RemotaServidor servidor;
+    private RemotaCliente callbackCliente;
+    private RemotaPeer stubPeer;
+
     private PantallaLogin vistaLogin;
     private PantallaRegistro vistaRegistro;
     private PantallaPrincipal vistaPrincipal;
+
     private String usuarioActual;
+    private String passwordActual;
     static List<InfoUsuario> infoUsuarios = new ArrayList<>();
 
     public ServicioCliente(RemotaServidor servidor) {
@@ -29,8 +35,8 @@ public class ServicioCliente {
                 vistaRegistro.dispose();
             }
             vistaLogin = new PantallaLogin(
-                    this::login,
-                    this::mostrarRegistro
+                    this::login, //callback que se pasa a la pantallaLogin para activarse desde alli
+                    this::mostrarRegistro //accion del boton Registrate
             );
             vistaLogin.setVisible(true);
         });
@@ -42,8 +48,8 @@ public class ServicioCliente {
                 vistaLogin.dispose();
             }
             vistaRegistro = new PantallaRegistro(
-                    this::registro,
-                    this::mostrarLogin
+                    this::registro, //callback que se pasa a la pantallaRegistro para activarse desde alli
+                    this::mostrarLogin //accion del boton volver
             );
             vistaRegistro.setVisible(true);
         });
@@ -51,23 +57,30 @@ public class ServicioCliente {
 
     private void login(String usuario, String password) {
         try {
-            // Sustituye por el método real de login de tu RemotaServidor
-            boolean ok = servidor.login(usuario, password);
-            if (!ok) {
+            List<InfoUsuario> amigosIniciales = servidor.login(
+                    usuario,
+                    password,
+                    callbackCliente,
+                    stubPeer
+            );
+
+            if (amigosIniciales == null) {
                 SwingUtilities.invokeLater(() -> {
                     if (vistaLogin != null) {
-                        vistaLogin.setEstado("Credenciales no válidas.");
+                        vistaLogin.setEstado("Usuario o contraseña incorrectos.");
                     }
                 });
                 return;
             }
 
             this.usuarioActual = usuario;
+            this.passwordActual = password;
+
             SwingUtilities.invokeLater(() -> {
                 if (vistaLogin != null) {
                     vistaLogin.dispose();
                 }
-                abrirPantallaPrincipal();
+                abrirPantallaPrincipal(amigosIniciales);
             });
         } catch (Exception e) {
             SwingUtilities.invokeLater(() -> {
@@ -103,13 +116,13 @@ public class ServicioCliente {
         } catch (Exception e) {
             SwingUtilities.invokeLater(() -> {
                 if (vistaRegistro != null) {
-                    vistaRegistro.setEstado("Error al registrar: " + e.getMessage());
+                    vistaRegistro.setEstado("Error en el registro: " + e.getMessage());
                 }
             });
         }
     }
 
-    private void abrirPantallaPrincipal() {
+    private void abrirPantallaPrincipal(List<InfoUsuario> amigosIniciales) {
         vistaPrincipal = new PantallaPrincipal(usuarioActual);
 
         vistaPrincipal.setOnEnviarMensajeP2P(this::enviarMensajeP2P);
@@ -120,7 +133,33 @@ public class ServicioCliente {
 
         vistaPrincipal.setVisible(true);
 
-        // Aquí cargaremos después la lista inicial de amigos y solicitudes pendientes
+        List<String> nombresOnline = new ArrayList<>();
+        for (InfoUsuario info : amigosIniciales) {
+            // Ajusta info.getUsername() al getter de tu clase InfoUsuario
+            nombresOnline.add(info.getUsername());
+        }
+        vistaPrincipal.establecerAmigosEnLinea(nombresOnline);
+
+        cargarSolicitudesPendientes();
+    }
+
+    private void cargarSolicitudesPendientes() {
+        try {
+            List<Solicitude> pendientes = servidor.obtenerSolicitudesPendientes(usuarioActual, passwordActual);
+            if (pendientes != null) {
+                List<PantallaPrincipal.SolicitudAmistadUI> uiList = new ArrayList<>();
+                for (Solicitude s : pendientes) {
+                    // Ajusta los getters de tu clase Solicitude (ej. getRemitente(), getEstado())
+                    uiList.add(new PantallaPrincipal.SolicitudAmistadUI(
+                            s.getRemitente(),
+                            "Solicitud pendiente"
+                    ));
+                }
+                vistaPrincipal.establecerSolicitudesRecibidas(uiList);
+            }
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
     }
 
     private void enviarMensajeP2P(String destinatario, String texto) {
@@ -155,7 +194,7 @@ public class ServicioCliente {
     private void cambiarNombreUsuario(String nuevoNombre) {
         try {
             // Adapta al nombre de método de tu RemotaServidor
-            servidor.actualizarNombreUsuario(usuarioActual, nuevoNombre);
+            servidor.cambiarNombreUsuario(usuarioActual, nuevoNombre);
             this.usuarioActual = nuevoNombre;
         } catch (Exception e) {
             e.printStackTrace();
