@@ -8,6 +8,7 @@ import org.usc.mensaxeriap2p.interfacesRemotas.RemotaPeer;
 import org.usc.mensaxeriap2p.interfacesRemotas.RemotaServidor;
 import org.usc.mensaxeriap2p.modelo.InfoUsuario;
 import org.usc.mensaxeriap2p.modelo.Solicitude;
+import org.usc.mensaxeriap2p.seguridade.XestorContrasenas;
 
 import java.rmi.RemoteException;
 import java.rmi.server.UnicastRemoteObject;
