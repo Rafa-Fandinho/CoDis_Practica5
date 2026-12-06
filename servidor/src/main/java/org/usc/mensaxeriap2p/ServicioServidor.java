@@ -79,8 +79,8 @@ public class ServicioServidor extends UnicastRemoteObject implements RemotaServi
     }
 
     @Override
-    public List<String> atoparUsuarios(String fragmentoUsername) throws RemoteException {
-        return bd.buscarUsuarioNomeParcial(fragmentoUsername);
+    public List<String> atoparUsuarios(String username, String fragmentoUsername) throws RemoteException {
+        return bd.buscarUsuarioNomeParcial(username, fragmentoUsername);
     }
 
     @Override

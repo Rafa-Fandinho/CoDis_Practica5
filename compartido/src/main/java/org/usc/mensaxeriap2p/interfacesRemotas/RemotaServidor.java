@@ -19,7 +19,7 @@ public interface RemotaServidor extends Remote {
     List<InfoUsuario> obterAmigosConectados(String username, String contrasenha) throws RemoteException;
 
     //Obtén a información de contacto dun usuario
-    List<String> atoparUsuarios(String fragmentoUsername) throws RemoteException;
+    List<String> atoparUsuarios(String username, String fragmentoUsername) throws RemoteException;
 
     //Rexistrar a un novo usuario
     boolean rexistrar(String username, String contrasenha) throws RemoteException;
