@@ -46,7 +46,7 @@ public class RexistroUsuarios {
                 lista.add(conectados.get(s).getUsuario());
             }
         }
-        return lista;
+        return new ArrayList<InfoUsuario>(lista);
     }
 
     public List<RemotaCliente> obterCallback(String username){
@@ -56,6 +56,6 @@ public class RexistroUsuarios {
                 lista.add(conectados.get(s).getCallback());
             }
         }
-        return lista;
+        return new ArrayList<RemotaCliente>(lista);
     }
 }

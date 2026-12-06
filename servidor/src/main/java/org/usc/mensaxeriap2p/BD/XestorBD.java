@@ -13,7 +13,7 @@ public class XestorBD {
 
     public String buscarContrasenhaUsuario(String username){
         return null;
-    }
+    }   //A idea é comprobala no xestor, e aquí devolver a contraseña codificada
 
     public Set<InfoUsuario> buscarUsuarioNomeParcial(String fragmentoUsername){
         return null;

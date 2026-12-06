@@ -13,7 +13,7 @@ public interface RemotaServidor extends Remote {
     List<InfoUsuario> login(String username, String contrasenha, RemotaCliente callback, RemotaPeer peer) throws RemoteException;
 
     //Realiza a desconexión dun cliente do sistema
-    Boolean logout(String username, String contrasenha) throws RemoteException;
+    boolean logout(String username, String contrasenha) throws RemoteException;
 
     //Obtén a lista de usuarios conectados
     List<InfoUsuario> obterAmigosConectados(String username, String contrasenha) throws RemoteException;

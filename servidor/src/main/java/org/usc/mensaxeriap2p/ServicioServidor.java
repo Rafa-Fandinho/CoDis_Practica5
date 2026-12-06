@@ -50,7 +50,7 @@ public class ServicioServidor extends UnicastRemoteObject implements RemotaServi
     }
 
     @Override
-    public Boolean logout(String username, String contrasenha) throws RemoteException {
+    public boolean logout(String username, String contrasenha) throws RemoteException {
         if(!senhas.verificarContrasenha(username, contrasenha)){
             throw new ContrasenhaErroneaException();
         }
@@ -80,7 +80,7 @@ public class ServicioServidor extends UnicastRemoteObject implements RemotaServi
     }
 
     @Override
-    public void rexistrar(String username, String contrasenha) throws RemoteException {
+    public boolean rexistrar(String username, String contrasenha) throws RemoteException {
         if(senhas.existeUsuario(username)){
             throw new UsernameEnUsoException();
         }
@@ -136,8 +136,11 @@ public class ServicioServidor extends UnicastRemoteObject implements RemotaServi
             throw new ContrasenhaErroneaException();
         }
         Solicitude solicitude = amizades.tramitarSolicitude(username, idSolicitude,resposta);
-        if(rexistro.estaConectado(username)){
+        if(rexistro.estaConectado(username)){   //Este é o username correcto??
             rexistro.obterSesion(username).getCallback().notificarSolicitudeAmizade(solicitude);
+            if(resposta){
+                //Actualizar a lista de amigos en liña de ambos
+            }
         }
     }
 }

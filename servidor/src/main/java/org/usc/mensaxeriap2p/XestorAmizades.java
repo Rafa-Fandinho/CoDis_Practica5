@@ -33,7 +33,7 @@ public class XestorAmizades {
         return  solicitude;
     }
 
-    public Solicitude tramitarSolicitude(String usernameDestinatario, String idSolicitude, boolean aceptar) {
+    public synchronized Solicitude tramitarSolicitude(String usernameDestinatario, String idSolicitude, boolean aceptar) {
         Solicitude solicitude = //xestorBD.buscarSolicitude
         if(aceptar){
             //Engadir amizade na BD
