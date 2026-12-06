@@ -1,9 +1,11 @@
 package org.usc.mensaxeriap2p;
 
 import org.usc.mensaxeriap2p.interfacesRemotas.RemotaPeer;
+import org.usc.mensaxeriap2p.modelo.Mensaje;
 
 import java.rmi.RemoteException;
 import java.rmi.server.UnicastRemoteObject;
+import java.security.PublicKey;
 
 //Se encarga de la comunicacion entre clientes
 public class ServicioPeer extends UnicastRemoteObject implements RemotaPeer {
@@ -15,17 +17,13 @@ public class ServicioPeer extends UnicastRemoteObject implements RemotaPeer {
     }
 
     @Override
-    public void recibirMensaxe(String usernameEmisor, String mensaxe) throws RemoteException {
-        servicioCliente.onMensajeP2PRecibido(usernameEmisor, mensaxe);
+    public PublicKey obterClavePublica() throws RemoteException {
+         return servicioCliente.obterClavePublica();
     }
 
     @Override
-    public void recibirNotificacionActividade(String username) throws RemoteException {
-        servicioCliente.onActividadPeerRecibida(username);
+    public void recibirMensajeSeguro(Mensaje mensaje) throws RemoteException {
+       servicioCliente.recibirMensajeSeguro(mensaje);
     }
 
-    @Override
-    public void recibirNotificacionEscribindo(String username, boolean escribindo) throws RemoteException {
-        servicioCliente.onEscribiendoPeerRecibido(username, escribindo);
-    }
 }

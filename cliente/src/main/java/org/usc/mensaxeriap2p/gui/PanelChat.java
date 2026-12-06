@@ -111,7 +111,7 @@ public class PanelChat extends JPanel {
         burbuja.setBackground(propio ? new Color(0x4A, 0x0B, 0x1D) : BG_CARD);
         burbuja.setBorder(BorderFactory.createCompoundBorder(
                 new LineBorder(propio ? NEON_RED : NEON_CRIMSON, 1, true),
-                new EmptyBorder(8, 12, 8, 12)
+                new EmptyBorder(4, 12, 4, 12)
         ));
 
         JLabel lblAutor = new JLabel(autor);

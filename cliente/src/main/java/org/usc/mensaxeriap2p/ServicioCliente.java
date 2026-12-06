@@ -5,11 +5,16 @@ import org.usc.mensaxeriap2p.interfacesRemotas.RemotaCliente;
 import org.usc.mensaxeriap2p.interfacesRemotas.RemotaPeer;
 import org.usc.mensaxeriap2p.interfacesRemotas.RemotaServidor;
 import org.usc.mensaxeriap2p.modelo.InfoUsuario;
+import org.usc.mensaxeriap2p.modelo.Mensaje;
 import org.usc.mensaxeriap2p.modelo.Solicitude;
 import org.usc.mensaxeriap2p.gui.PantallaPrincipal;
 import org.usc.mensaxeriap2p.gui.PantallaRegistro;
+import org.usc.mensaxeriap2p.seguridad.CriptoRSA;
 
 import javax.swing.*;
+import java.rmi.RemoteException;
+import java.security.KeyPair;
+import java.security.PublicKey;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
@@ -26,6 +31,7 @@ public class ServicioCliente {
     private PantallaPrincipal vistaPrincipal;
 
     private String usuarioActual;
+    private KeyPair parClavesSesion;
     private String passwordActual;
     private final Map<String, InfoUsuario> amigosConectadosPorNombre = new ConcurrentHashMap<>();
     private final Map<String, Solicitude> solicitudesPorRemitente = new ConcurrentHashMap<>();
@@ -87,6 +93,7 @@ public class ServicioCliente {
 
             this.usuarioActual = usuario;
             this.passwordActual = password;
+            this.parClavesSesion = CriptoRSA.xerarParClaves();
             for(InfoUsuario info : amigosIniciales){
                 String amigo= info.getUsername();
                 amigosConectadosPorNombre.put(amigo,info);
@@ -140,7 +147,7 @@ public class ServicioCliente {
     private void abrirPantallaPrincipal(List<InfoUsuario> amigosIniciales) {
         vistaPrincipal = new PantallaPrincipal(usuarioActual);
 
-        vistaPrincipal.setOnEnviarMensajeP2P(this::enviarMensajeP2P);
+        vistaPrincipal.setOnEnviarMensajeP2P(this:: enviarMensaje);
         vistaPrincipal.setOnBuscarUsuarios(this::buscarUsuarios);
         vistaPrincipal.setOnSolicitarAmistad(this::solicitarAmistad);
         vistaPrincipal.setOnResponderSolicitud(this::responderSolicitud);
@@ -169,7 +176,7 @@ public class ServicioCliente {
                     String remitente=s.getUsernameSolicitante();
                     if(remitente!=null) {
                         solicitudesPorRemitente.put(remitente, s);
-                        uiList.add(new PantallaPrincipal.SolicitudAmistadUI(s.getId(),s.getUsernameSolicitante()));
+                        uiList.add(new PantallaPrincipal.SolicitudAmistadUI(s.getUsernameSolicitante(),s.getId()));
                     }
                 }
                 vistaPrincipal.establecerSolicitudesRecibidas(uiList);
@@ -179,39 +186,6 @@ public class ServicioCliente {
         }
     }
 
-    private void enviarMensajeP2P(String destinatario, String texto) {
-        if (destinatario == null || texto == null || texto.isBlank()) {
-            return;
-        }
-
-        InfoUsuario infoAmigo = amigosConectadosPorNombre.get(destinatario);
-        if (infoAmigo == null) { //En caso de intentar enviar un mensaje a un usuario que se ha desconectado
-            if (vistaPrincipal != null) {
-                vistaPrincipal.recibirMensajeP2P(
-                        destinatario,//De parte del destinatario, se contesta al remitente
-                        "[Sistema] No se puede enviar: el usuario no está conectado."
-                );
-            }
-            return;
-        }
-
-        try {
-            RemotaPeer peerDestino = infoAmigo.getPeer();
-            if (peerDestino == null) {
-                throw new IllegalStateException("El amigo no tiene stub RemotaPeer registrado.");
-            }
-
-            peerDestino.recibirMensaxe(usuarioActual, texto);
-        } catch (Exception e) {
-            e.printStackTrace();
-            if (vistaPrincipal != null) {
-                vistaPrincipal.recibirMensajeP2P(
-                        destinatario,
-                        "[Sistema] Error al enviar mensaje P2P: " + e.getMessage()
-                );
-            }
-        }
-    }
 
     private List<String> buscarUsuarios(String fragmento) {
         if (fragmento == null || fragmento.isBlank() || servidor == null) {
@@ -292,6 +266,7 @@ public class ServicioCliente {
         try {
             if (servidor != null && usuarioActual != null && passwordActual != null) {
                 servidor.logout(usuarioActual, passwordActual);
+                this.parClavesSesion = null;
             }
         } catch (Exception e) {
             e.printStackTrace();
@@ -392,27 +367,67 @@ public class ServicioCliente {
         if (vistaPrincipal == null) return;
         List<PantallaPrincipal.SolicitudAmistadUI> listaUI = new ArrayList<>();
         for (Solicitude s : solicitudesPorRemitente.values()) {
-            listaUI.add(new PantallaPrincipal.SolicitudAmistadUI(s.getId(),s.getUsernameSolicitante()));
+            listaUI.add(new PantallaPrincipal.SolicitudAmistadUI(s.getUsernameSolicitante(),s.getId()));
         }
         vistaPrincipal.establecerSolicitudesRecibidas(listaUI);
     }
 
     //-------------------> Métodos callback a los que llama el peer <----------------------
-    void onMensajeP2PRecibido(String usernameEmisor, String mensaxe) {
-        if (vistaPrincipal != null) {
-            vistaPrincipal.recibirMensajeP2P(usernameEmisor, mensaxe);
+
+    private void enviarMensaje(String destinatario, String textoPlano) {
+        if (parClavesSesion == null) {
+            return;
+        }
+        try {
+            RemotaPeer peerDestino = amigosConectadosPorNombre.get(destinatario).getPeer();
+            PublicKey clavePublicaDestino = peerDestino.obterClavePublica();
+
+            byte[] textoCifrado = CriptoRSA.cifrar(textoPlano, clavePublicaDestino);
+            byte[] firma = CriptoRSA.asinar(textoCifrado, parClavesSesion.getPrivate());
+
+            Mensaje mensaje = new Mensaje(usuarioActual, textoCifrado, firma);
+            peerDestino.recibirMensajeSeguro(mensaje);
+        } catch (Exception e) {
+            e.printStackTrace();
         }
     }
 
-    void onActividadPeerRecibida(String username) {
-        // Opcional: si refrescas o marcas actividad del amigo conectado
-        if (vistaPrincipal != null && amigosConectadosPorNombre.containsKey(username)) {
-            refrescarAmigosEnPantalla();
+    public PublicKey obterClavePublica() throws RemoteException {
+        if (parClavesSesion == null) {
+            throw new RemoteException("Sesión non iniciada ou sen claves RSA");
         }
+        return parClavesSesion.getPublic();
     }
 
-    void onEscribiendoPeerRecibido(String username, boolean escribindo) {
-        // Si más adelante se añade un indicador "escribiendo..." en PanelChat o PantallaPrincipal,
-        // aquí es donde llega el estado en tiempo real.
+    public void recibirMensajeSeguro(Mensaje mensaje) throws RemoteException {
+        try {
+            PublicKey claveRemitente = amigosConectadosPorNombre.get(mensaje.getRemitente()).getPeer().obterClavePublica();
+            if (claveRemitente == null) {
+                throw new SecurityException("Non se atopou a clave pública de " + mensaje.getRemitente());
+            }
+
+            // Verificamos firma digital antes de descifrar
+            boolean valida = CriptoRSA.verificarFirma(
+                    mensaje.getTextoCifrado(),
+                    mensaje.getFirma(),
+                    claveRemitente
+            );
+            if (!valida) {
+                throw new SecurityException("Firma dixital non válida de " + mensaje.getRemitente());
+            }
+
+            //Desciframos con la clave privada del destinatario
+            String textoClaro = CriptoRSA.descifrar(
+                    mensaje.getTextoCifrado(),
+                    parClavesSesion.getPrivate()
+            );
+
+            if (vistaPrincipal != null) {
+                vistaPrincipal.recibirMensajeP2P(mensaje.getRemitente(), textoClaro);
+            }
+        } catch (Exception e) {
+            e.printStackTrace();
+            throw new RemoteException("Erro ao verificar/descifrar mensaxe P2P", e);
+        }
     }
 }

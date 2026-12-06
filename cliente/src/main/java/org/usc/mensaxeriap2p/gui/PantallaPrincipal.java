@@ -186,9 +186,9 @@ public class PantallaPrincipal extends JFrame {
         );
 
 
-        contenedorDerecha.add(panelCambiarClave, "CAMBIAR_CLAVE");
         contenedorDerecha.add(panelBienvenidaDerecha, "BIENVENIDA");
         contenedorDerecha.add(panelPerfil, "PERFIL");
+        contenedorDerecha.add(panelCambiarClave, "CAMBIAR_CLAVE");
         contenedorDerecha.add(panelSolicitudes, "SOLICITUDES");
 
         mainPanel.add(panelIzquierdo, BorderLayout.WEST);
@@ -197,12 +197,15 @@ public class PantallaPrincipal extends JFrame {
 
         // ---------------- EVENTOS ----------------
         itemPerfil.addActionListener(e -> {
+            listaAmigosOnline.clearSelection();
             panelPerfil.setNombreActual(this.usuarioActual);
             cardDerechaLayout.show(contenedorDerecha, "PERFIL");
         });
 
-        itemSolicitudes.addActionListener(e ->
-                cardDerechaLayout.show(contenedorDerecha, "SOLICITUDES")
+        itemSolicitudes.addActionListener(e -> {
+                    listaAmigosOnline.clearSelection();
+                    cardDerechaLayout.show(contenedorDerecha, "SOLICITUDES");
+                }
         );
 
         listaAmigosOnline.addListSelectionListener(e -> {
@@ -620,7 +623,7 @@ public class PantallaPrincipal extends JFrame {
             btnAceptar.setForeground(BG_VOID);
             btnAceptar.setBackground(SUCCESS_NEON);
             btnAceptar.setFocusPainted(false);
-            btnAceptar.setPreferredSize(new Dimension(38, 34));
+            btnAceptar.setPreferredSize(new Dimension(46, 40));
             btnAceptar.setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
 
             JButton btnCancelar = new JButton("i");
@@ -628,18 +631,18 @@ public class PantallaPrincipal extends JFrame {
             btnCancelar.setForeground(TEXT_PRIMARY);
             btnCancelar.setBackground(NEON_CRIMSON);
             btnCancelar.setFocusPainted(false);
-            btnCancelar.setPreferredSize(new Dimension(38, 34));
+            btnCancelar.setPreferredSize(new Dimension(46, 40));
             btnCancelar.setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
 
             btnAceptar.addActionListener(e -> {
-                if (onDecision != null) onDecision.accept(sol.id, "ACEPTAR");
+                if (onDecision != null) onDecision.accept(sol.remitente, "ACEPTAR");
                 listaTarjetas.remove(card);
                 listaTarjetas.revalidate();
                 listaTarjetas.repaint();
             });
 
             btnCancelar.addActionListener(e -> {
-                if (onDecision != null) onDecision.accept(sol.id, "RECHAZAR");
+                if (onDecision != null) onDecision.accept(sol.remitente, "RECHAZAR");
                 listaTarjetas.remove(card);
                 listaTarjetas.revalidate();
                 listaTarjetas.repaint();
