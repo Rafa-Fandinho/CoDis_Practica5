@@ -99,7 +99,19 @@ public class ServicioServidor extends UnicastRemoteObject implements RemotaServi
         if(!senhas.verificarContrasenha(nombreActual, password)){
             throw new ContrasenhaErroneaException();
         }
-        return bd.actualizarUsername(nombreActual, nuevoNombre);
+        if(bd.actualizarUsername(nombreActual, nuevoNombre)){
+            InfoUsuario usuario = rexistro.cambiarNomeUsuario(nombreActual,nuevoNombre);
+            for(String s : amizades.obterAmigos(nuevoNombre)){
+                if(rexistro.estaConectado(s)) {
+                    RemotaCliente r = rexistro.obterSesion(s).getCallback();
+                    r.notificarDesconexion(nombreActual);
+                    r.notificarConexion(usuario);
+                    r.actualizarAmigosConectados(rexistro.obterInfo(s));
+                }
+            }
+            return true;
+        }
+        return false;
     }
 
     @Override

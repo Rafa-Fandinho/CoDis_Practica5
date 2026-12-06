@@ -26,8 +26,14 @@ public class RexistroUsuarios {
         return conectados.remove(username);
     }
 
-    public Set<String> consultarUsuarios() {
-        return conectados.keySet();
+    public synchronized InfoUsuario cambiarNomeUsuario(String nomeAntigo, String nomeNovo){
+        SesionUsuario sesionNomeAntigo = conectados.get(nomeAntigo);
+        InfoUsuario usuarioNomeAntigo = sesionNomeAntigo.getUsuario();
+        InfoUsuario usuarioNomeNovo = new InfoUsuario(nomeNovo,usuarioNomeAntigo.getPeer());
+        SesionUsuario sesionNomeNovo = new SesionUsuario(usuarioNomeNovo,sesionNomeAntigo.getCallback());
+        conectados.remove(nomeAntigo);
+        conectados.put(nomeNovo, sesionNomeNovo);
+        return usuarioNomeNovo;
     }
 
     public SesionUsuario obterSesion(String username) {
@@ -47,15 +53,5 @@ public class RexistroUsuarios {
             }
         }
         return new ArrayList<InfoUsuario>(lista);
-    }
-
-    public List<RemotaCliente> obterCallback(String username){
-        List<RemotaCliente> lista = new ArrayList<>();
-        for(String s : conectados.keySet()){
-            if(amizades.sonAmigos(username, s)){
-                lista.add(conectados.get(s).getCallback());
-            }
-        }
-        return new ArrayList<RemotaCliente>(lista);
     }
 }
