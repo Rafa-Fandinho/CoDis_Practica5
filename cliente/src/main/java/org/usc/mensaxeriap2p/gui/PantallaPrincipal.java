@@ -6,6 +6,8 @@ import javax.swing.border.LineBorder;
 import javax.swing.event.DocumentEvent;
 import javax.swing.event.DocumentListener;
 import java.awt.*;
+import java.awt.event.WindowAdapter;
+import java.awt.event.WindowEvent;
 import java.util.*;
 import java.util.List;
 import java.util.function.BiConsumer;
@@ -17,11 +19,9 @@ public class PantallaPrincipal extends JFrame {
 
     public static class SolicitudAmistadUI {
         public final String remitente;
-        public final String mensajeExtra;
 
-        public SolicitudAmistadUI(String remitente, String mensajeExtra) {
+        public SolicitudAmistadUI(String remitente) {
             this.remitente = remitente;
-            this.mensajeExtra = mensajeExtra;
         }
     }
 
@@ -51,6 +51,7 @@ public class PantallaPrincipal extends JFrame {
     private BiConsumer<String, String> onResponderSolicitud;
     private Consumer<String> onCambiarNombreUsuario;
     private BiConsumer<String,String> onCambiarClave;
+    private Runnable onCerrarSesion;
 
     public PantallaPrincipal(String usuarioActual) {
         super("WhatTell // " + usuarioActual);
@@ -209,6 +210,19 @@ public class PantallaPrincipal extends JFrame {
             }
         });
 
+        setDefaultCloseOperation(JFrame.DO_NOTHING_ON_CLOSE);
+        addWindowListener(new WindowAdapter() {
+            @Override
+            public void windowClosing(WindowEvent e) {
+                if (onCerrarSesion != null) {
+                    onCerrarSesion.run();
+                } else {
+                    dispose();
+                    System.exit(0);
+                }
+            }
+        });
+
         txtBuscarAmigo.getDocument().addDocumentListener(new DocumentListener() {
             @Override public void insertUpdate(DocumentEvent e) { actualizarBusqueda(); }
             @Override public void removeUpdate(DocumentEvent e) { actualizarBusqueda(); }
@@ -222,6 +236,7 @@ public class PantallaPrincipal extends JFrame {
     public void setOnResponderSolicitud(BiConsumer<String, String> cb) { this.onResponderSolicitud = cb; }
     public void setOnCambiarNombreUsuario(Consumer<String> cb) { this.onCambiarNombreUsuario = cb; }
     public void setOnCambiarClaveAcceso(BiConsumer<String,String> cb) { this.onCambiarClave = cb; }
+    public void setOnCerrarSesion(Runnable cb) {this.onCerrarSesion = cb;}
 
     public void establecerAmigosEnLinea(Collection<String> amigosOnline) {
         SwingUtilities.invokeLater(() -> {
@@ -545,12 +560,9 @@ public class PantallaPrincipal extends JFrame {
             lblUser.setFont(FONT_BOLD);
             lblUser.setForeground(TEXT_PRIMARY);
 
-            JLabel lblDesc = new JLabel(sol.mensajeExtra != null ? sol.mensajeExtra : "Quiere conectarse contigo");
-            lblDesc.setFont(FONT_SMALL);
-            lblDesc.setForeground(TEXT_MUTED);
+
 
             info.add(lblUser);
-            info.add(lblDesc);
 
             JPanel acciones = new JPanel(new FlowLayout(FlowLayout.RIGHT, 8, 0));
             acciones.setBackground(BG_CARD);

@@ -12,12 +12,14 @@ import org.usc.mensaxeriap2p.gui.PantallaRegistro;
 import javax.swing.*;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
+import java.util.concurrent.ConcurrentHashMap;
 
 //Interactua con el servidor y se coordina con la GUI
 public class ServicioCliente {
     private final RemotaServidor servidor;
     private RemotaCliente callbackCliente;
-    private RemotaPeer stubPeer;
+    private RemotaPeer servicioPeer;
 
     private PantallaLogin vistaLogin;
     private PantallaRegistro vistaRegistro;
@@ -25,7 +27,8 @@ public class ServicioCliente {
 
     private String usuarioActual;
     private String passwordActual;
-    static List<InfoUsuario> infoUsuarios = new ArrayList<>();
+    private final Map<String, InfoUsuario> amigosConectadosPorNombre = new ConcurrentHashMap<>();
+    private final Map<String, Solicitude> solicitudesPorRemitente = new ConcurrentHashMap<>();
 
     public ServicioCliente(RemotaServidor servidor) {
         this.servidor = servidor;
@@ -59,11 +62,18 @@ public class ServicioCliente {
 
     private void login(String usuario, String password) {
         try {
+            if (this.callbackCliente == null) {
+                this.callbackCliente = new CallbackServidor(this);
+            }
+            if (this.servicioPeer == null) {
+                this.servicioPeer = new ServicioPeer(this);
+            }
+
             List<InfoUsuario> amigosIniciales = servidor.login(
                     usuario,
                     password,
-                    callbackCliente,
-                    stubPeer
+                    this.callbackCliente,
+                    this.servicioPeer
             );
 
             if (amigosIniciales == null) {
@@ -77,6 +87,10 @@ public class ServicioCliente {
 
             this.usuarioActual = usuario;
             this.passwordActual = password;
+            for(InfoUsuario info : amigosIniciales){
+                String amigo= info.getUsername();
+                amigosConectadosPorNombre.put(amigo,info);
+            }
 
             SwingUtilities.invokeLater(() -> {
                 if (vistaLogin != null) {
@@ -95,7 +109,6 @@ public class ServicioCliente {
 
     private void registro(String usuario, String password) {
         try {
-            // Sustituye por el método real de registro de tu RemotaServidor
             boolean registrado = servidor.rexistrar(usuario, password);
             if (!registrado) {
                 SwingUtilities.invokeLater(() -> {
@@ -132,12 +145,12 @@ public class ServicioCliente {
         vistaPrincipal.setOnResponderSolicitud(this::responderSolicitud);
         vistaPrincipal.setOnCambiarNombreUsuario(this::cambiarNombreUsuario);
         vistaPrincipal.setOnCambiarClaveAcceso(this::cambiarClaveAcceso);
+        vistaPrincipal.setOnCerrarSesion(this::cerrarSesion);
 
         vistaPrincipal.setVisible(true);
 
         List<String> nombresOnline = new ArrayList<>();
         for (InfoUsuario info : amigosIniciales) {
-            // Ajusta info.getUsername() al getter de tu clase InfoUsuario
             nombresOnline.add(info.getUsername());
         }
         vistaPrincipal.establecerAmigosEnLinea(nombresOnline);
@@ -148,14 +161,15 @@ public class ServicioCliente {
     private void cargarSolicitudesPendientes() {
         try {
             List<Solicitude> pendientes = servidor.obtenerSolicitudesPendientes(usuarioActual, passwordActual);
+            solicitudesPorRemitente.clear();
+            List<PantallaPrincipal.SolicitudAmistadUI> uiList = new ArrayList<>();
             if (pendientes != null) {
-                List<PantallaPrincipal.SolicitudAmistadUI> uiList = new ArrayList<>();
                 for (Solicitude s : pendientes) {
-                    // Ajusta los getters de tu clase Solicitude (ej. getRemitente(), getEstado())
-                    uiList.add(new PantallaPrincipal.SolicitudAmistadUI(
-                            s.getUsernameSolicitante(),
-                            "Solicitud pendiente"
-                    ));
+                    String remitente=s.getUsernameSolicitante();
+                    if(remitente!=null) {
+                        solicitudesPorRemitente.put(remitente, s);
+                        uiList.add(new PantallaPrincipal.SolicitudAmistadUI(s.getUsernameSolicitante()));
+                    }
                 }
                 vistaPrincipal.establecerSolicitudesRecibidas(uiList);
             }
@@ -165,18 +179,41 @@ public class ServicioCliente {
     }
 
     private void enviarMensajeP2P(String destinatario, String texto) {
+        if (destinatario == null || texto == null || texto.isBlank()) {
+            return;
+        }
+
+        InfoUsuario infoAmigo = amigosConectadosPorNombre.get(destinatario);
+        if (infoAmigo == null) { //En caso de intentar enviar un mensaje a un usuario que se ha desconectado
+            if (vistaPrincipal != null) {
+                vistaPrincipal.recibirMensajeP2P(
+                        destinatario,//De parte del destinatario, se contesta al remitente
+                        "[Sistema] No se puede enviar: el usuario no está conectado."
+                );
+            }
+            return;
+        }
+
         try {
-            // Aquí irán los stubs P2P (RemotaPeer) de amigos conectados;
-            // por ahora dejamos el punto claro sin cifrado.
-            System.out.println("Enviando a " + destinatario + ": " + texto);
+            RemotaPeer peerDestino = infoAmigo.getPeer();
+            if (peerDestino == null) {
+                throw new IllegalStateException("El amigo no tiene stub RemotaPeer registrado.");
+            }
+
+            peerDestino.recibirMensaxe(usuarioActual, texto);
         } catch (Exception e) {
             e.printStackTrace();
+            if (vistaPrincipal != null) {
+                vistaPrincipal.recibirMensajeP2P(
+                        destinatario,
+                        "[Sistema] Error al enviar mensaje P2P: " + e.getMessage()
+                );
+            }
         }
     }
 
     private void solicitarAmistad(String usuarioDestino) {
         try {
-            // Adapta al nombre de método de tu RemotaServidor
             servidor.solicitarAmizade(usuarioActual, passwordActual, usuarioDestino);
             vistaPrincipal.marcarSolicitudEnRevision(usuarioDestino);
         } catch (Exception e) {
@@ -186,8 +223,16 @@ public class ServicioCliente {
 
     private void responderSolicitud(String remitente, String decision) {
         try {
-            // Adapta al nombre de método de tu RemotaServidor ("ACEPTAR" / "RECHAZAR")
-            servidor.tramitarSolicitude(usuarioActual, passwordActual, remitente, decision);
+            Solicitude s= solicitudesPorRemitente.get(remitente);
+            if(s==null) {
+                return;
+            }
+            String id=s.getId();
+            Boolean acepta = "ACEPTAR".equalsIgnoreCase(decision);
+            servidor.tramitarSolicitude(usuarioActual, passwordActual, id, acepta);
+            solicitudesPorRemitente.remove(remitente);
+            refrescarSolicitudesEnPantalla();
+
         } catch (Exception e) {
             e.printStackTrace();
         }
@@ -195,7 +240,6 @@ public class ServicioCliente {
 
     private void cambiarNombreUsuario(String nuevoNombre) {
         try {
-            // Adapta al nombre de método de tu RemotaServidor
             servidor.cambiarNombreUsuario(usuarioActual, passwordActual, nuevoNombre);
             this.usuarioActual = nuevoNombre;
         } catch (Exception e) {
@@ -205,19 +249,138 @@ public class ServicioCliente {
 
     private void cambiarClaveAcceso(String claveAnterior, String claveNueva) {
         try {
-            // Adapta al nombre de método de tu RemotaServidor
-            servidor.cambiarClave(usuarioActual, claveAnterior, claveNueva);
+            servidor.cambiarContrasenha(usuarioActual, claveAnterior, claveNueva);
+            this.passwordActual = claveNueva;
         } catch (Exception e) {
             e.printStackTrace();
         }
     }
 
-    public static List<InfoUsuario> getInfoUsuarios() {
-        return infoUsuarios;
+    private void cerrarSesion() {
+        try {
+            if (servidor != null && usuarioActual != null && passwordActual != null) {
+                servidor.logout(usuarioActual, passwordActual);
+            }
+        } catch (Exception e) {
+            e.printStackTrace();
+        } finally {
+            desexportarObjetosRemotos();
+            limpiarEstadoSesion();
+
+            SwingUtilities.invokeLater(() -> {
+                if (vistaPrincipal != null) {
+                    vistaPrincipal.dispose();
+                    vistaPrincipal = null;
+                }
+                mostrarLogin();
+            });
+        }
     }
 
-    public  void setInfoUsuarios(List<InfoUsuario> infoUsuarios) {
-        this.infoUsuarios = infoUsuarios;
+    private void desexportarObjetosRemotos() {
+        try {
+            if (callbackCliente != null) {
+                java.rmi.server.UnicastRemoteObject.unexportObject(callbackCliente, true);
+                callbackCliente = null;
+            }
+        } catch (Exception ignored) {
+        }
+
+        try {
+            if (servicioPeer != null) {
+                java.rmi.server.UnicastRemoteObject.unexportObject(servicioPeer, true);
+                servicioPeer = null;
+            }
+        } catch (Exception ignored) {
+        }
     }
 
+    private void limpiarEstadoSesion() {
+        this.usuarioActual = null;
+        this.passwordActual = null;
+        amigosConectadosPorNombre.clear();
+        solicitudesPorRemitente.clear();
+    }
+
+
+    //-------------------> Métodos callback a los que llama el servidor <----------------------
+
+    void onAmigoConectado(InfoUsuario info) {
+        if (info == null || info.getUsername() == null) return;
+        amigosConectadosPorNombre.put(info.getUsername(), info);
+        refrescarAmigosEnPantalla();
+    }
+
+    void onAmigoDesconectado(String username) {
+        if (username == null) return;
+        amigosConectadosPorNombre.remove(username);
+        refrescarAmigosEnPantalla();
+    }
+
+    void onActualizarAmigosConectados(List<InfoUsuario> amigos) {
+        amigosConectadosPorNombre.clear();
+        if (amigos != null) {
+            for (InfoUsuario info : amigos) {
+                if (info != null && info.getUsername() != null) {
+                    amigosConectadosPorNombre.put(info.getUsername(), info);
+                }
+            }
+        }
+        refrescarAmigosEnPantalla();
+    }
+
+    void onNuevaSolicitud(Solicitude solicitude) {
+        if (solicitude == null) return;
+        String remitente = solicitude.getUsernameSolicitante();
+        if (remitente != null) {
+            solicitudesPorRemitente.put(remitente, solicitude);
+        }
+        refrescarSolicitudesEnPantalla();
+    }
+
+    void onRespuestaSolicitud(Solicitude solicitude) {
+        if (solicitude == null) return;
+        try {
+            List<InfoUsuario> actualizados = servidor.obterAmigosConectados(usuarioActual, passwordActual);
+            if (actualizados != null) {
+                onActualizarAmigosConectados(actualizados);
+            }
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+        refrescarSolicitudesEnPantalla();
+    }
+
+    private void refrescarAmigosEnPantalla() {
+        if (vistaPrincipal == null) return;
+        vistaPrincipal.establecerAmigosEnLinea(amigosConectadosPorNombre.keySet());
+    }
+
+    private void refrescarSolicitudesEnPantalla() {
+        if (vistaPrincipal == null) return;
+        List<PantallaPrincipal.SolicitudAmistadUI> listaUI = new ArrayList<>();
+        for (Solicitude s : solicitudesPorRemitente.values()) {
+            listaUI.add(new PantallaPrincipal.SolicitudAmistadUI(s.getUsernameSolicitante()));
+        }
+        vistaPrincipal.establecerSolicitudesRecibidas(listaUI);
+    }
+
+    //-------------------> Métodos callback a los que llama el peer <----------------------
+    void onMensajeP2PRecibido(String usernameEmisor, String mensaxe) {
+        if (vistaPrincipal != null) {
+            vistaPrincipal.recibirMensajeP2P(usernameEmisor, mensaxe);
+        }
+    }
+
+    void onActividadPeerRecibida(String username) {
+        // Opcional: si refrescas o marcas actividad del amigo conectado
+        if (vistaPrincipal != null && amigosConectadosPorNombre.containsKey(username)) {
+            refrescarAmigosEnPantalla();
+        }
+    }
+
+    void onEscribiendoPeerRecibido(String username, boolean escribindo) {
+        // Si más adelante se añade un indicador "escribiendo..." en PanelChat o PantallaPrincipal,
+        // aquí es donde llega el estado en tiempo real.
+    }
 }

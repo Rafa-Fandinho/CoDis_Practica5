@@ -5,7 +5,16 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="4c3c7d1f-a73c-4928-a591-1258994f0c69" name="Changes" comment="">
+<<<<<<< HEAD
+=======
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+>>>>>>> 3254b66 (cliente listo salvo pruebas y atoparUsuarios)
       <change beforePath="$PROJECT_DIR$/cliente/src/main/java/org/usc/mensaxeriap2p/ServicioCliente.java" beforeDir="false" afterPath="$PROJECT_DIR$/cliente/src/main/java/org/usc/mensaxeriap2p/ServicioCliente.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/cliente/src/main/java/org/usc/mensaxeriap2p/ServicioPeer.java" beforeDir="false" afterPath="$PROJECT_DIR$/cliente/src/main/java/org/usc/mensaxeriap2p/ServicioPeer.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/cliente/src/main/java/org/usc/mensaxeriap2p/gui/PantallaPrincipal.java" beforeDir="false" afterPath="$PROJECT_DIR$/cliente/src/main/java/org/usc/mensaxeriap2p/gui/PantallaPrincipal.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/cliente/src/main/java/org/usc/mensaxeriap2p/rede/CallbackServidor.java" beforeDir="false" afterPath="$PROJECT_DIR$/cliente/src/main/java/org/usc/mensaxeriap2p/rede/CallbackServidor.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/compartido/src/main/java/org/usc/mensaxeriap2p/interfacesRemotas/RemotaServidor.java" beforeDir="false" afterPath="$PROJECT_DIR$/compartido/src/main/java/org/usc/mensaxeriap2p/interfacesRemotas/RemotaServidor.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/servidor/src/main/java/org/usc/mensaxeriap2p/ServicioServidor.java" beforeDir="false" afterPath="$PROJECT_DIR$/servidor/src/main/java/org/usc/mensaxeriap2p/ServicioServidor.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -31,61 +40,61 @@
   <component name="GradleScriptDefinitionsStorage" workingDir="$PROJECT_DIR$" gradleHome="$USER_HOME$/.gradle/wrapper/dists/gradle-9.2.0-bin/11i5gvueggl8a5cioxuftxrik/gradle-9.2.0" javaHome="$USER_HOME$/.jdks/openjdk-25.0.2" gradleVersion="9.2.0" />
   <component name="NextEditCompletionFeaturesState">
     <decayedCancelled>
-      <entry key="MS100" value="1.0" />
-      <entry key="MS500" value="1.0" />
-      <entry key="S2" value="1.0" />
-      <entry key="S5" value="1.0" />
-      <entry key="S10" value="1.0" />
-      <entry key="S30" value="1.0" />
-      <entry key="S60" value="1.0" />
-      <entry key="M2" value="1.0000000000359337" />
-      <entry key="M5" value="1.0002119747246117" />
-      <entry key="M10" value="1.0494752910612641" />
-      <entry key="M15" value="1.3378706474658137" />
-      <entry key="M30" value="3.546601789522169" />
-      <entry key="H1" value="8.630160923646244" />
-      <entry key="H2" value="15.464733038174789" />
-      <entry key="H4" value="22.24359971644857" />
-      <entry key="D1" value="32.182481394451045" />
-      <entry key="W1" value="34.57459513700752" />
+      <entry key="MS100" value="1.0000000866635155" />
+      <entry key="MS500" value="1.0386871965886701" />
+      <entry key="S2" value="1.4435003787534848" />
+      <entry key="S5" value="1.7278481224527755" />
+      <entry key="S10" value="1.9239683794426439" />
+      <entry key="S30" value="2.3671627025819544" />
+      <entry key="S60" value="2.621277308635341" />
+      <entry key="M2" value="2.791542152335542" />
+      <entry key="M5" value="2.9501268080366088" />
+      <entry key="M10" value="3.8321028580594323" />
+      <entry key="M15" value="5.606286569398366" />
+      <entry key="M30" value="11.87963556158083" />
+      <entry key="H1" value="22.036271257943234" />
+      <entry key="H2" value="35.3195760259106" />
+      <entry key="H4" value="49.98585263862386" />
+      <entry key="D1" value="75.08660172213254" />
+      <entry key="W1" value="81.78291924736712" />
     </decayedCancelled>
     <decayedSelected>
       <entry key="MS100" value="0.0" />
       <entry key="MS500" value="0.0" />
-      <entry key="S2" value="0.0" />
-      <entry key="S5" value="9.10744330323636E-233" />
-      <entry key="S10" value="9.543292567681428E-117" />
-      <entry key="S30" value="2.1211241048537996E-39" />
-      <entry key="S60" value="4.605602278078264E-20" />
-      <entry key="M2" value="2.1545830483301764E-10" />
-      <entry key="M5" value="1.6655271854452047E-4" />
-      <entry key="M10" value="0.03001033228604084" />
-      <entry key="M15" value="0.22937825799966943" />
-      <entry key="M30" value="2.0921387463096766" />
-      <entry key="H1" value="7.063187744087065" />
-      <entry key="H2" value="14.540384972759046" />
-      <entry key="H4" value="22.744069776918852" />
-      <entry key="D1" value="36.01689234878067" />
-      <entry key="W1" value="39.393253435514325" />
+      <entry key="S2" value="1.2558500337046744E-255" />
+      <entry key="S5" value="1.0954059929857227E-102" />
+      <entry key="S10" value="1.0466164497988838E-51" />
+      <entry key="S30" value="1.0154930107080974E-17" />
+      <entry key="S60" value="3.2490061254081666E-9" />
+      <entry key="M2" value="7.147747101291271E-5" />
+      <entry key="M5" value="0.07513747843328122" />
+      <entry key="M10" value="1.2519497098813015" />
+      <entry key="M15" value="3.431839641977336" />
+      <entry key="M30" value="10.420518233619672" />
+      <entry key="H1" value="21.11461611499961" />
+      <entry key="H2" value="35.051603584573435" />
+      <entry key="H4" value="50.99782137016629" />
+      <entry key="D1" value="80.27678549522885" />
+      <entry key="W1" value="88.49068557882815" />
     </decayedSelected>
     <decayedShown>
-      <entry key="MS100" value="0.5" />
-      <entry key="MS500" value="0.8705505632961241" />
-      <entry key="S2" value="0.9659363289248456" />
-      <entry key="S5" value="0.9862327044933592" />
-      <entry key="S10" value="0.9930924954370359" />
-      <entry key="S30" value="0.9976921765270234" />
-      <entry key="S60" value="0.9988454217380301" />
-      <entry key="M2" value="0.9994225443907553" />
-      <entry key="M5" value="1.0001465274045103" />
-      <entry key="M10" value="1.079273601968296" />
-      <entry key="M15" value="1.5666991588842352" />
-      <entry key="M30" value="5.63666325210394" />
-      <entry key="H1" value="15.690011031291412" />
-      <entry key="H2" value="30.00180592263122" />
-      <entry key="H4" value="44.98516394610418" />
-      <entry key="D1" value="68.19874157024095" />
-      <entry key="W1" value="73.96775076460327" />
+      <entry key="MS100" value="0.9201877298207211" />
+      <entry key="MS500" value="1.02149830162572" />
+      <entry key="S2" value="1.4373555300409508" />
+      <entry key="S5" value="1.7238122364620458" />
+      <entry key="S10" value="1.91473163298062" />
+      <entry key="S30" value="2.351632004283278" />
+      <entry key="S60" value="2.6093378474562123" />
+      <entry key="M2" value="2.7841977519087147" />
+      <entry key="M5" value="3.0214049009850323" />
+      <entry key="M10" value="5.077895316873014" />
+      <entry key="M15" value="9.028710177874387" />
+      <entry key="M30" value="22.286559008984455" />
+      <entry key="H1" value="43.13705469737189" />
+      <entry key="H2" value="70.359917336448" />
+      <entry key="H4" value="100.97581665375345" />
+      <entry key="D1" value="155.36147687477452" />
+      <entry key="W1" value="170.27330952519134" />
     </decayedShown>
   </component>
   <component name="ProjectColorInfo">{
@@ -119,8 +128,7 @@
   <component name="SharedIndexes">
     <attachedChunks>
       <set>
-        <option value="bundled-jdk-30f59d01ecdd-2fc7cc6b9a17-intellij.indexing.shared.core-IU-253.31033.145" />
-        <option value="bundled-js-predefined-d6986cc7102b-9b0f141eb926-JavaScript-IU-253.31033.145" />
+        <option value="bundled-jdk-30f59d01ecdd-20b81b3600b3-intellij.indexing.shared.core-IU-263.8311.190" />
       </set>
     </attachedChunks>
   </component>
